@@ -19,6 +19,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects.Pet
 
         private int speed = 30;
         private PetClient controlledBy = null;
+
         public PetObject(string objectJson, string name, int x, int y) : base(objectJson, x, y, GameObjectType.Pet)
         {
             this.name = name;
@@ -27,14 +28,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects.Pet
         public override void SpecialRender()
         {
             base.SpecialRender();
-
-
-        }
-
-        public Rectangle GetValidInvalidateRect()
-        {
-            Rectangle validInvalidate = new Rectangle(this.rect.X, this.rect.Y - 5, this.rect.Width, this.rect.Height+ 30);
-            return validInvalidate;
         }
 
         public string GetName() { return name; }

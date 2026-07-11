@@ -252,7 +252,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             if (playerId == id)
             {
 
-
                 pet = petClient.getPet();
             }
             else
@@ -265,39 +264,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     {
                         pet = clData.getPet();
                     }
-
-                    /*MockController mock = clData.mock;
-                    CharacterBody3D mockBody = clData.mockBody;
-                    Vector3 oldPosition = mock.previousAuthorityPosition;
-                    Vector3 oldRotation = mock.previousAuthorityRotation;
-                    mockBody.CallDeferred("set", "global_position", oldPosition);
-
-                    //Set new rotation
-                    Vector3 newRotation = GeneralFunctions.getVector3FromString(packet.messageParts[2]);
-                    mockBody.CallDeferred("set", "global_rotation", oldRotation);
-                    mock.previousAuthorityRotation = newRotation;
-
-                    float movementAmount = new Vector2(oldPosition.X, oldPosition.Z).DistanceTo(new Vector2(newPosition.X, newPosition.Z));
-                    mock.movementAmount = movementAmount;
-
-                    if (movementAmount > 0.01f)
-                    {
-                        //clData.mock.direction = mockBody.Transform.Basis * new Vector3(newPosition.X - oldPosition.X, 0, newPosition.Z - oldPosition.Z).Normalized();
-                        Vector3 direction = clData.mockTransform.Basis * new Vector3(newPosition.X - oldPosition.X, 0, newPosition.Z - oldPosition.Z).Normalized();
-                        mock.CallDeferred("set", "direction", direction);
-                    }
-                    else
-                    {
-                        mock.CallDeferred("set", "direction", Vector3.Zero);
-                    }
-
-                    //ROTATION INTERPOLATION THING
-                    mock.rotateCameraAngleTarget = newRotation;
-
-
-
-                    mock.previousAuthorityPosition = newPosition;*/
-
                 }
             }
 
@@ -306,11 +272,19 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                 //Narrator.Log("Updating movement of pet with id: " + playerId.ToString());
 
                 //If player is currently dragging pet then the player's movement is authoritative
-                bool draggingIt = pet.IsBeingDraggedByClient(petClient);
+                bool isDragged = pet.IsBeingDragged(out PetClient draggedBy);
+                bool thisDrag = false;
+                if (isDragged && draggedBy.id == petClient.id) thisDrag = true;
                 
-                if(int.TryParse(packet.messageParts[5], out int packetPetController) && packetPetController == petClient.id)
+                if(int.TryParse(packet.messageParts[5], out int packetPetController))
                 {
-                    draggingIt = true;
+                    if (packetPetController == petClient.id)
+                    {
+                        isDragged = true;
+                        thisDrag = true;
+                    }
+                    else if (packetPetController != -1) isDragged = true;
+
                 }
                 
 
@@ -322,13 +296,53 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     pet.flipped = pet.oldFlippedState;
                 }
 
+                
+                //Dragged by another one and was not dragged before
+                if(!thisDrag && isDragged) 
+                {
+                    //Set the current movement authoritative referents
+                    pet.oldPos = pet.GetPosition();
+                    pet.oldPosPack = pet.currentAuthoritativePack;
+                    pet.currentAuthoritativePack = DateTime.Now;
+
+                    DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
+
+                    Vector2 oldPosition = new Vector2(pet.oldPos.Item1, pet.oldPos.Item2);
+                    Vector2 newPosition = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
+                    pet.currentAuthoritativePos = ((int)newPosition.X, (int)newPosition.Y);
+
+
+                    float moveDist = Vector2.Distance(oldPosition, newPosition);
+                    pet.amountToMove = moveDist;
+
+                    if (moveDist < 5 || pet.oldPosPack == DateTime.MinValue)
+                    { //Small difference, just teleport{
+                        pet.StopInterpolation();
+                        pet.SetPositionTo(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2);
+                    }
+                    else //Big difference, interpolate
+                    {
+                        
+                        TimeSpan diff = pet.currentAuthoritativePack - pet.oldPosPack;
+                        Narrator.Log(diff.TotalSeconds + " ");
+                        pet.StopInterpolation();
+                        pet.StartInterpolation(new Vector2(pet.oldPos.Item1, pet.oldPos.Item2),
+                                               new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
+                                               diff.TotalSeconds);
+                    }
+                    //Animation
+                    string serverAnim = packet.messageParts[3];
+                    pet.SetAnim(serverAnim);
+                }
                 //Movement
-                if (!draggingIt)
+                else if (!thisDrag && !pet.wasDragged)
                 {
                     //Set the current movement authoritative referents
                     pet.oldPos = pet.currentAuthoritativePos;
                     pet.oldPosPack = pet.currentAuthoritativePack;
                     pet.currentAuthoritativePack = DateTime.Now;
+                    pet.wasDragged = false;
+
                     DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
                     pet.SetPositionTo(pet.oldPos.Item1, pet.oldPos.Item2);
 
@@ -337,14 +351,15 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     pet.currentAuthoritativePos = ((int)newPosition.X, (int)newPosition.Y);
 
 
-                    pet.StopInterpolation();
                     float moveDist = Vector2.Distance(oldPosition, newPosition);
                     pet.amountToMove = moveDist;
 
                     DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
-                    
 
-                    if(moveDist < 10 || pet.oldPosPack == DateTime.MinValue){ //Small difference, just teleport{*/
+
+                    if (moveDist < 5 || pet.oldPosPack == DateTime.MinValue)
+                    { //Small difference, just teleport{*/
+                        pet.StopInterpolation();
                         pet.SetPositionTo(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2);
                     }
                     else //Big difference, interpolate
@@ -354,12 +369,69 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
                                                diff.TotalSeconds);
                     }
+                    //Animation
+                    string serverAnim = packet.messageParts[3];
+                    pet.SetAnim(serverAnim);
+                }
+                else if(!thisDrag && pet.wasDragged)
+                {
+                    pet.oldPos = pet.GetPosition();
+                    pet.oldPosPack = pet.currentAuthoritativePack;
+                    pet.currentAuthoritativePack = DateTime.Now;
+                    pet.wasDragged = false;
+
+                    Vector2 oldPosition = new Vector2(pet.oldPos.Item1, pet.oldPos.Item2);
+                    Vector2 newPosition = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
+                    pet.currentAuthoritativePos = ((int)newPosition.X, (int)newPosition.Y);
+
+
+                    float moveDist = Vector2.Distance(oldPosition, newPosition);
+                    pet.amountToMove = moveDist;
+
+                    DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
+
+
+                    if (moveDist < 5 || pet.oldPosPack == DateTime.MinValue)
+                    { //Small difference, just teleport{*/
+                        pet.StopInterpolation();
+                        pet.SetPositionTo(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2);
+                    }
+                    else //Big difference, interpolate
+                    {
+                        TimeSpan diff = pet.currentAuthoritativePack - pet.oldPosPack;
+                        pet.StartInterpolation(new Vector2(pet.oldPos.Item1, pet.oldPos.Item2),
+                                               new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
+                                               diff.TotalSeconds);
+                    }
+                    //Animation
+                    string serverAnim = packet.messageParts[3];
+                    pet.SetAnim(serverAnim);
 
                 }
+                else if(thisDrag)
+                {
+                    //Set the current movement authoritative referents.
+                    pet.oldPos = pet.GetPosition();
+                    pet.oldPosPack = pet.currentAuthoritativePack;
+                    pet.currentAuthoritativePack = DateTime.Now;
 
-                //Animation
-                string serverAnim = packet.messageParts[3];
-                pet.SetAnim(serverAnim);
+                    Vector2 oldPosition = new Vector2(pet.oldPos.Item1, pet.oldPos.Item2);
+                    Vector2 newPosition = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
+                    pet.currentAuthoritativePos = (pet.GetPosition().Item1, pet.GetPosition().Item2);
+
+                    DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
+
+                    //Animation
+                    string serverAnim = packet.messageParts[3];
+                    pet.SetAnim(serverAnim);
+
+                    pet.StopInterpolation();
+                }
+
+                if(!thisDrag && !isDragged)
+                {
+                    pet.wasDragged = false;
+                }
             }
             else
             {
@@ -411,7 +483,10 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             PetObject draggedPet = null;
             if(ClientFunctions.IsClientDraggingPet(petClient, out draggedPet))
             {
-                ClientFunctions.StopDrag(draggedPet); ;
+                /*Rectangle petRect = draggedPet.GetRect();
+                Point endDragPosition = new Point(p.X - (petRect.Width / 2), 1080 - (p.Y + draggedPet.GetRect().Height / 2));*/
+
+                ClientFunctions.StopDrag(draggedPet);  /*endDragPosition*/
             }
             /*PetObject? raisedPet = ClientFunctions.GetPetInPoint(p);
             if (raisedPet == null) return;*/
@@ -422,7 +497,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             Point p = e.Location; //We get the point to drag the pet to
 
             PetObject draggedPet = null; //Get the currently dragged pet if any
-            if (!ClientFunctions.IsClientDraggingPet(petClient, out draggedPet)) return;
+            if (!ClientFunctions.IsClientDraggingPet(petClient, out draggedPet) || !ClientFunctions.draggingLocally) return;
 
             //Drag package contains.
             // [0] id of owner of dragged pet
@@ -441,7 +516,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             
 
             PacketFunctions.Send(packet, false);
-
         }
 
         /*public void SendShootInputToServer(Vector3 cameraRotation)

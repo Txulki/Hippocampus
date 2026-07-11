@@ -42,7 +42,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             {
                 PetNetObject pet = clData.pet;
 
-                if (pet.IsFloored()) return;
+                if(pet.HasDragger() && !pet.IsFloored()) {
+                    return;
+                }
+
+                if (!pet.IsFloored()) return;
                 double modifier = 1f;
                 if (pet.GetAnim() == "Sleep")
                 {

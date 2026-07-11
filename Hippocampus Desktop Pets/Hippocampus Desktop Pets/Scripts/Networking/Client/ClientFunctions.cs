@@ -9,6 +9,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Xml.Schema;
 using static PacketFunctions;
@@ -18,7 +19,8 @@ public static class ClientFunctions
 	public static UdpUser user;
     public static PetClient self;
 
-   
+
+    public static bool draggingLocally = false;
 
     /// <summary>
     /// setups the UdpUser (Client) reference.
@@ -249,6 +251,7 @@ public static class ClientFunctions
     {
         if (pet.IsBeingDragged(out PetClient dragger) == false)
         {
+            draggingLocally = true;
             PacketData packet = PacketFunctions.CreatePacket(PacketType.MOVEMENT_START_DRAG, ref user.tick, pet.GetOwnerId().ToString());
             PacketFunctions.Send(packet, false);
 
@@ -257,12 +260,14 @@ public static class ClientFunctions
         }
     }
 
-    public static void StopDrag(PetObject pet)
+    public static void StopDrag(PetObject pet/*, Point endDragPosition*/)
     {
         PetObject draggedPet = null;
         if (IsClientDraggingPet(self, out draggedPet))
         {
-            PacketData packet = PacketFunctions.CreatePacket(PacketType.MOVEMENT_END_DRAG, ref user.tick, pet.GetOwnerId().ToString());
+            draggingLocally = false;
+            (int x, int y) = pet.GetPosition();
+            PacketData packet = PacketFunctions.CreatePacket(PacketType.MOVEMENT_END_DRAG, ref user.tick, pet.GetOwnerId().ToString(), GeneralFunctions.getStringFromVector2(new Vector2(x, y)));
             PacketFunctions.Send(packet, false);
         }
     }    

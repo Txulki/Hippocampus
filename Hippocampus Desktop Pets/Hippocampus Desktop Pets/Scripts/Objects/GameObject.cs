@@ -1,12 +1,13 @@
-﻿using System;
+﻿using Hippocampus_Desktop_Pets.Scripts.Core;
+using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Drawing;
 using System.Linq;
-using System.Text;
-using Newtonsoft.Json;
-using System.Threading.Tasks;
-using Hippocampus_Desktop_Pets.Scripts.Core;
 using System.Numerics;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Hippocampus_Desktop_Pets.Scripts.Objects
 {
@@ -25,6 +26,12 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         public Dictionary<string, List<Image>> animations;
         public Dictionary<string, List<Image>> animationsFlipped;
         public Dictionary<string, int> animationSpeeds;
+
+        private int x, y;
+        public (int, int) GetPosition()
+        {
+            return (x, y);
+        }
 
         public int currentFrame = 0;
         public string currentAnimation = "";
@@ -54,6 +61,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         public DateTime oldPosPack = DateTime.MinValue;
         public (int, int) oldPos = (0, 0); 
         public bool oldFlippedState = false;
+        public bool wasDragged = false;
 
         private Vector2 interpolateVelocity = Vector2.Zero;
         private bool interpolate = false;
@@ -158,6 +166,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         {
             this.rect.X = x;
             this.rect.Y = GameCore.floorY - y - (int)(height * 4 * GameCore.screenRatio) + 2;
+            this.x = x;
+            this.y = y;
         }
         public virtual void FrameUpdate()
         {
@@ -222,20 +232,20 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         private void DisplaceX(double moveX)
         {
             TempMovementX += moveX;
-            if (TempMovementX >= 1)
+            if (TempMovementX >= 1 || TempMovementX <= -1)
             {
-                int change = (int)TempMovementX / 1;
-                rect.X = rect.X + change;
+                int change = (int)TempMovementX;
+                SetPositionTo(x + change, y);
                 TempMovementX -= change;
             }
         }
         private void DisplaceY(double moveY)
         {
             TempMovementY += moveY;
-            if (TempMovementY >= 1)
+            if (TempMovementY >= 1 || TempMovementY <= -1)
             {
                 int change = (int)TempMovementY / 1;
-                rect.Y = rect.Y + change;
+                SetPositionTo(x, y + change);
                 TempMovementY -= change;
             }
         }
@@ -251,6 +261,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 return;
             }
 
+            Narrator.Log("New interpolation START ");
             currentInterpolateTime = 0.0f;
             interpolateTime = time;
             interpolateVelocity = (end - start) / (float)time;
@@ -258,8 +269,17 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
             interpolate = true;
         }
 
+        public Rectangle GetValidInvalidateRect()
+        {
+            Rectangle validInvalidate = new Rectangle(this.rect.X, this.rect.Y + 10, this.rect.Width, this.rect.Height + 30);
+            return validInvalidate;
+        }
+
         protected virtual void Interpolate(Vector2 vel, double deltaTime)
         {
+            Narrator.Log("Interpolating with: " +
+                "Delta time: " + deltaTime + "\n" + 
+                "Velocity: x: " + vel.X + " y: " + vel.Y + "\n");
             /*float dist = Vector2.Distance(new Vector2(this.rect.X, this.rect.Y), interpolateEndPos);
             if (dist < 5f)
             {
@@ -267,7 +287,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 return;
             }*/
             Debug.WriteLine("working=");
-            DirtyRegionHandler.InvalidateRectangle(this.GetRect());
+            DirtyRegionHandler.InvalidateRectangle(this.GetValidInvalidateRect());
             DisplaceX(vel.X * deltaTime);
             DisplaceY(vel.Y * deltaTime);
 

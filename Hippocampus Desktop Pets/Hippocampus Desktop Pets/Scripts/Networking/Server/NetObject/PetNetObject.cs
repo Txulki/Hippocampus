@@ -105,6 +105,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server.NetObject
         public void ApplyGravity(double delta, int floorHeight)
         {
             if (this.HasDragger()) return;
+
             if(((this.y + (this.width)) - floorHeight) > mass + 1)
             {
                 this.y -= mass;
@@ -116,7 +117,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server.NetObject
                 floored = false;
             }
 
-            
+        
         }
 
         public bool canMoveRight()
@@ -137,6 +138,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server.NetObject
         public void SetDragger(ServerClient dragger)
         {
             this.dragger = dragger;
+            this.SitIdle();
         }
 
         public ServerClient GetDragger() { return dragger; }

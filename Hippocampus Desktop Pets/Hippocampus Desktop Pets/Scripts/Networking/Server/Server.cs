@@ -217,7 +217,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             ServerFunctions.GetClientFromID(dragId, out foundClient);
 
             PetNetObject pet = foundClient.pet;
-
             if (!pet.HasDragger() || (pet.HasDragger() && dragId == client.id))
             {
                 pet.SetDragger(client);
@@ -229,10 +228,15 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             ServerClient foundClient = null;
             ServerFunctions.GetClientFromID(dragId, out foundClient);
 
+            //New drag position:
+            Vector2 dragPos = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
+            Narrator.Log("Drag of pet with id: " + dragId + " with pos: " + dragPos.ToString());
+
             PetNetObject pet = foundClient.pet;
             
-            if(pet.GetDragger() == client)
+            if(pet.HasDragger() && pet.GetDragger().id == client.id)
             {
+                pet.SetPosition(dragPos);
                 pet.SetDragger(null);
                 PacketData endDragPacket =  PacketFunctions.CreatePacket(PacketType.MOVEMENT_END_DRAG, ref tick, "");
                 ServerFunctions.Send(endDragPacket, client);
@@ -240,15 +244,21 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
         }
         private void Drag(ServerClient client, PacketData packet)
         {
+            //Get the client ID that wants to drag the pet.
             int dragId = int.Parse(packet.messageParts[0]);
-            Vector2 dragPos = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
+            //New drag position:
+            Vector2 dragPos = GeneralFunctions.getVector2FromString(packet.messageParts[1]); 
 
             Narrator.Log("Drag of pet with id: " + dragId + " with pos: " + dragPos.ToString());
 
             ServerClient foundClient = null;
             ServerFunctions.GetClientFromID(dragId, out foundClient);
-            PetNetObject pet = foundClient.pet;
+            if(foundClient == null) {
+                Narrator.Log("Drag(ServerClient, PacketData) found client is null");
+                return;  
+            }
 
+            PetNetObject pet = foundClient.pet;
             if(pet.HasDragger() && pet.GetDragger().id == client.id)
             {
                 pet.SetPosition(dragPos);
