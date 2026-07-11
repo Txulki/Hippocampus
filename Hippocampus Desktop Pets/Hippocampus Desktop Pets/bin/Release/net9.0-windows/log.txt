@@ -1,0 +1,16 @@
+[2026-07-11 19:22:12] Narrator reset.
+[2026-07-11 19:22:14] Starting server
+[2026-07-11 19:22:16] Instantiating pet of type: cat
+[2026-07-11 19:22:17] Starting client
+[2026-07-11 19:22:17] Client connecting to server
+[2026-07-11 19:22:18] Server received: USER_LOGIN_REQUEST
+[2026-07-11 19:22:18] Server: confirming user's login request
+[2026-07-11 19:22:18] server received pet with name: Bob
+[2026-07-11 19:22:18] Server received: USER_LOGIN_REQUEST
+[2026-07-11 19:22:18] Client: received login response
+[2026-07-11 19:22:18] Server received: USER_LOGIN_REQUEST
+[2026-07-11 19:22:18] Server received: USER_LOGIN_REQUEST
+[2026-07-11 19:22:18] Server received: ACKNOWLEDGEMENT
+[2026-07-11 19:22:18] Server: received acknowledgement
+[2026-07-11 19:22:18] Server received: ACKNOWLEDGEMENT
+[2026-07-11 19:22:18] Server received: ACKNOWLEDGEMENT

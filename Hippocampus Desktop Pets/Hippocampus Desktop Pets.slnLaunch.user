@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "Nuevo perfil",
+    "Projects": [
+      {
+        "Path": "Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj",
+        "Action": "Start",
+        "DebugTarget": "Hippocampus Desktop Pets"
+      },
+      {
+        "Path": "Hippocampus Desktop Pets\\SecondClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "SecondClient"
+      }
+    ]
+  }
+]
