@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace Hippocampus_Desktop_Pets.Scripts.Objects.Pet
 {
-    public class PetObject : GameObject
+    public class PetObject : AuthoritativeObject
     {
         private PetClient? owner;
         protected string name;

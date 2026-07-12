@@ -25,11 +25,14 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
 
         public static List<GameObject> gameObjects = new List<GameObject>();
         public static List<GameObject> toRemoveObjects = new List<GameObject>();
+        public static List<GameObject> toAddObjects = new List<GameObject>();
 
         public static int floorY = 1080;
 
         public static Server sv = null;
         public static Client self = null;
+
+        public static Random random = new Random();
 
         public static async void MainLoop()
         {
@@ -126,6 +129,14 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
                 if (gameObjects.Contains(toRemove)) gameObjects.Remove(toRemove);
             }
 
+            foreach(GameObject toAdd in toAddObjects)
+            {
+                if (toAdd != null && !gameObjects.Contains(toAdd)) gameObjects.Add(toAdd);
+            }
+
+            toRemoveObjects.Clear();
+            toAddObjects.Clear();
+
             window.Invoke(() => window.InvalidateRegion());
         }
 
@@ -206,6 +217,14 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             {
                 Debug.WriteLine("Failed at creating object with name: " + name);
                 return null;
+            }
+        }
+
+        public static void DeleteGameObject(GameObject obj)
+        {
+            if (gameObjects.Contains(obj))
+            {
+                gameObjects.Remove(obj);
             }
         }
     }

@@ -14,8 +14,10 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
     public enum GameObjectType
     {
         Default = 0, 
-        Pet = 1
+        Pet = 1,
+        Particle = 2,
     }
+
     public class GameObject
     {
         public Image sprite;
@@ -27,7 +29,19 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         public Dictionary<string, List<Image>> animationsFlipped;
         public Dictionary<string, int> animationSpeeds;
 
-        private int x, y;
+        private static readonly Dictionary<string, GameObjectData> objectDataCache = new();
+        private static readonly Dictionary<string, Image> imageCache = new();
+
+        //Position:
+        private int _x;
+        private int _y;
+        private int x { get { return _x; } set { _x = value; center.X = (value + (int)(rect.Width / 2)); } }
+        private int y { get { return _y; } set { _y = value; center.Y = (value + (int)(rect.Height / 2)); } }
+
+        //Rect center
+        private Point center = new Point(0, 0);
+        public Point Center => center;
+
         public (int, int) GetPosition()
         {
             return (x, y);
@@ -47,30 +61,14 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         public bool moving = false;
 
         public bool render = true;
-
         private int height;
         
-
+        //IsAnimated
         private bool animated = true;
-
-        public DateTime currentAuthoritativePack = DateTime.MinValue;
-        public (int, int) currentAuthoritativePos = (0, 0);
-        public bool flipped = false;
-        public bool currentAuthoritativeFlip = false;
-
-        public DateTime oldPosPack = DateTime.MinValue;
-        public (int, int) oldPos = (0, 0); 
-        public bool oldFlippedState = false;
-        public bool wasDragged = false;
-
-        private Vector2 interpolateVelocity = Vector2.Zero;
-        private bool interpolate = false;
-        private Vector2 interpolateEndPos = Vector2.Zero;
-        private double interpolateTime = 0.0f;
-
-        private double currentInterpolateTime;
+        public bool Animated { get { return animated; } set { animated = value; } }
 
         public float amountToMove = 0;
+        public bool flipped = false;
 
         public Rectangle GetRect() { return rect; }
         public Image GetSprite() { return sprite; }
@@ -86,9 +84,17 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
 
         public GameObject(string objectJson, int x, int y)
         {
-            string fileContent = File.ReadAllText("Objects/" + objectJson + ".json");
-            var gameObjectData = JsonConvert.DeserializeObject<GameObjectData>(fileContent);
+            if (!objectDataCache.TryGetValue(objectJson, out GameObjectData gameObjectData))
+            {
+                string fileContent = File.ReadAllText($"Objects/{objectJson}.json");
+                gameObjectData = JsonConvert.DeserializeObject<GameObjectData>(fileContent);
+
+                objectDataCache[objectJson] = gameObjectData;
+            }
+
             height = gameObjectData.Height;
+
+            animated = gameObjectData.Animated;
 
             rect = new Rectangle()
             {
@@ -98,9 +104,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 Height = (int)(gameObjectData.Height * GameCore.screenRatio * 4)
             };
 
-            currentAuthoritativePos= (x, y);
-            oldPos = (x, y);
-
             animations = new Dictionary<string, List<Image>>();
 
             foreach (var animation in gameObjectData.Animations)
@@ -108,8 +111,16 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 List<Image> animationFrames = new List<Image>();
                 foreach (var framePath in animation.Value)
                 {
-                    Image original = Image.FromFile("Assets/" + framePath + ".png");
-                    Image scaled = ResizeImage(original, (int)(original.Width * GameCore.screenRatio * 4), (int)(original.Height * GameCore.screenRatio * 4));
+                    if (!imageCache.TryGetValue(framePath, out Image scaled))
+                    {
+                        using Image original = Image.FromFile($"Assets/{framePath}.png");
+                        scaled = ResizeImage(
+                            original,
+                            (int)(original.Width * GameCore.screenRatio * 4),
+                            (int)(original.Height * GameCore.screenRatio * 4));
+
+                        imageCache[framePath] = scaled;
+                    }
                     animationFrames.Add(scaled);
                 }
                 animations.Add(animation.Key, animationFrames);
@@ -169,6 +180,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
             this.x = x;
             this.y = y;
         }
+
         public virtual void FrameUpdate()
         {
             if (!animated) return;
@@ -212,24 +224,9 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
             TempMovementY = 0;
         }
 
-        public void MovementUpdate(double deltaTime) 
-        {
-            /* TempMovementX += (double)VelocityX * deltaTime;
-             if(TempMovementX >= 1)
-             {
-                 int change = (int)TempMovementX / 1;
-                 rect.X = rect.X + change;
-                 TempMovementX -= change;
-             }*/
+        public virtual void MovementUpdate(double deltaTime) {}
 
-            if (this.interpolate)
-            {
-                Interpolate(this.interpolateVelocity, deltaTime);
-            }
-           
-        }
-
-        private void DisplaceX(double moveX)
+        protected void DisplaceX(double moveX)
         {
             TempMovementX += moveX;
             if (TempMovementX >= 1 || TempMovementX <= -1)
@@ -239,7 +236,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 TempMovementX -= change;
             }
         }
-        private void DisplaceY(double moveY)
+        protected void DisplaceY(double moveY)
         {
             TempMovementY += moveY;
             if (TempMovementY >= 1 || TempMovementY <= -1)
@@ -250,59 +247,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
             }
         }
 
-        ///
-        //INTERPOLATE
-        public void StartInterpolation(Vector2 start, Vector2 end, double time)
-        {
-            if (time <= 0)
-            {
-                interpolateVelocity = Vector2.Zero;
-                interpolate = false;
-                return;
-            }
-
-            Narrator.Log("New interpolation START ");
-            currentInterpolateTime = 0.0f;
-            interpolateTime = time;
-            interpolateVelocity = (end - start) / (float)time;
-            interpolateEndPos = end;
-            interpolate = true;
-        }
 
         public Rectangle GetValidInvalidateRect()
         {
             Rectangle validInvalidate = new Rectangle(this.rect.X, this.rect.Y + 10, this.rect.Width, this.rect.Height + 30);
             return validInvalidate;
-        }
-
-        protected virtual void Interpolate(Vector2 vel, double deltaTime)
-        {
-            Narrator.Log("Interpolating with: " +
-                "Delta time: " + deltaTime + "\n" + 
-                "Velocity: x: " + vel.X + " y: " + vel.Y + "\n");
-            /*float dist = Vector2.Distance(new Vector2(this.rect.X, this.rect.Y), interpolateEndPos);
-            if (dist < 5f)
-            {
-                StopInterpolation();
-                return;
-            }*/
-            Debug.WriteLine("working=");
-            DirtyRegionHandler.InvalidateRectangle(this.GetValidInvalidateRect());
-            DisplaceX(vel.X * deltaTime);
-            DisplaceY(vel.Y * deltaTime);
-
-            currentInterpolateTime += deltaTime;
-            if (interpolateTime <= currentInterpolateTime)
-            {
-                StopInterpolation();
-                return;
-            }
-        }
-
-        public void StopInterpolation()
-        {
-            this.interpolate = false;
-            interpolateVelocity = Vector2.Zero;
         }
 
 
@@ -327,6 +276,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         public int Width;
         [JsonProperty("Height")]
         public int Height;
+        [JsonProperty("Animated")]
+        public bool Animated;
         [JsonProperty("Animations")]
         public Dictionary<string, List<string>> Animations;
         [JsonProperty("AnimationSpeeds")]

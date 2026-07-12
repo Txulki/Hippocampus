@@ -116,6 +116,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server.NetObject
                 this.y += mass;
                 floored = false;
             }
+            else { floored = true; }
 
         
         }

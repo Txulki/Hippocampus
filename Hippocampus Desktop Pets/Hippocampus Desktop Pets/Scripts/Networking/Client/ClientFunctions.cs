@@ -58,47 +58,6 @@ public static class ClientFunctions
         return player;
     }
 
-
-
-
-
-    /*public static bool isClientAlreadyLocallyAccountedFor(ref NetPlayer toSearch)
-	{
-		bool isClientAlreadyLocal = false;
-
-		foreach(NetPlayer clData in user.clientsInServer)
-		{
-			if(clData.id == toSearch.id)
-			{
-				isClientAlreadyLocal = true;
-				toSearch = clData;
-			}
-		}
-
-		return isClientAlreadyLocal;
-	}*/
-
-
-
-    /*public static (bool, NetPlayer) ProcessPlayerDataReceivedAndReturnIfNew(PacketData packet)
-	{
-		bool playerDataNew = false;
-		NetPlayer tempClient = getCreatedClientDataFromPacket(packet);
-		if(!isClientAlreadyLocallyAccountedFor(ref tempClient))
-		{
-			playerDataNew = true;
-			user.clientsInServer.Add(tempClient);
-		}
-
-		return (playerDataNew, tempClient);
-	}*/
-
-
-
-
-
-
-
     // 
     //  MESSAGE TIME ID
     //

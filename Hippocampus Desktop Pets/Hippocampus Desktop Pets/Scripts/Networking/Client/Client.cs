@@ -1,10 +1,12 @@
 ﻿using Hippocampus_Desktop_Pets.Scripts.Core;
 using Hippocampus_Desktop_Pets.Scripts.Networking;
 using Hippocampus_Desktop_Pets.Scripts.Networking.Base;
+using Hippocampus_Desktop_Pets.Scripts.Objects;
 using Hippocampus_Desktop_Pets.Scripts.Objects.Pet;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Resources;
@@ -224,6 +226,13 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             HUD = ResourceLoader.Load<PackedScene>("res://Scenes/hud.tscn").Instantiate();
             GetTree().Root.AddChild(HUD);*/
         }
+
+        //GAME OBJECT INSTANTIATING.
+
+        //Server authoritative objs
+        //=====
+
+        //Player Mock (Pet) instantiate:
         private void InstantiateNewMockForPlayer(ref PetClient petClient, PacketData packet)
         {
             Console.WriteLine("Other player verified");
@@ -234,15 +243,18 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             {
                 ClientFunctions.LogNewNetPlayer(petClient);
             }
-            /*Node playerMock = ResourceLoader.Load<PackedScene>("res://Scenes/playerMock.tscn").Instantiate();
-            GetTree().Root.AddChild(playerMock);
-
-            netPlayer.clObject = playerMock;
-            netPlayer.mock = playerMock.GetChild<MockController>(0);
-            netPlayer.mockBody = playerMock.GetChild<CharacterBody3D>(0);
-            netPlayer.mockTransform = netPlayer.mock.Transform;*/
-            
         }
+
+        //Server client objs
+        //=====
+
+        //Particle system:
+        private void InstantiateParticle(string json, int x, int y)
+        {
+            Particle particle = new Particle("Particle_Heart", x, y, new ParticleSettings { AngleBounds = (-20, 20), Lifetime = 1.2f, OffsetBoundsX = (-30, 30), OffsetBoundsY = (-15, -10), SpeedBounds = (0, 0) });
+            GameCore.toAddObjects.Add(particle);
+        }
+
 
         public void MovementUpdateProcess(PacketData packet)
         {
@@ -269,8 +281,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
 
             if(pet != null)
             {
-                //Narrator.Log("Updating movement of pet with id: " + playerId.ToString());
-
                 //If player is currently dragging pet then the player's movement is authoritative
                 bool isDragged = pet.IsBeingDragged(out PetClient draggedBy);
                 bool thisDrag = false;
@@ -284,10 +294,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                         thisDrag = true;
                     }
                     else if (packetPetController != -1) isDragged = true;
-
                 }
                 
-
                 //First we get the new rotation;
                 if(bool.TryParse(packet.messageParts[2], out bool receivedState))
                 {
@@ -295,7 +303,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     pet.currentAuthoritativeFlip = receivedState;
                     pet.flipped = pet.oldFlippedState;
                 }
-
                 
                 //Dragged by another one and was not dragged before
                 if(!thisDrag && isDragged) 
@@ -324,7 +331,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     {
                         
                         TimeSpan diff = pet.currentAuthoritativePack - pet.oldPosPack;
-                        Narrator.Log(diff.TotalSeconds + " ");
                         pet.StopInterpolation();
                         pet.StartInterpolation(new Vector2(pet.oldPos.Item1, pet.oldPos.Item2),
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
@@ -433,10 +439,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     pet.wasDragged = false;
                 }
             }
-            else
-            {
-                Narrator.Log("Movement log: Could not find pet with id: " + playerId.ToString() + " User has id: " + id.ToString());
-            }
         }
 
         public void MovementLogRemovePastEntries(int tagReference)
@@ -497,70 +499,35 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             Point p = e.Location; //We get the point to drag the pet to
 
             PetObject draggedPet = null; //Get the currently dragged pet if any
-            if (!ClientFunctions.IsClientDraggingPet(petClient, out draggedPet) || !ClientFunctions.draggingLocally) return;
-
-            //Drag package contains.
-            // [0] id of owner of dragged pet
-            // [1] position to drag it to in pixels 
-
-            Rectangle petRect = draggedPet.GetRect();
-            Point dragPosition = new Point(p.X - (petRect.Width / 2), 1080 - (p.Y + draggedPet.GetRect().Height / 2));
-
-            string stringedId = draggedPet.GetOwnerId().ToString();
-            PacketData packet = PacketFunctions.CreatePacket(PacketType.MOVEMENT_DRAG, ref user.tick,
-            stringedId,
-            GeneralFunctions.getStringFromVector2(new Vector2(dragPosition.X, dragPosition.Y)));
-
-            DirtyRegionHandler.InvalidateRectangle(draggedPet.GetValidInvalidateRect());
-            draggedPet.SetPositionTo(dragPosition.X, dragPosition.Y);
-            
-
-            PacketFunctions.Send(packet, false);
-        }
-
-        /*public void SendShootInputToServer(Vector3 cameraRotation)
-        {
-            Vector3 directionInEulerForDebug = new Vector3(Mathf.RadToDeg(cameraRotation.X), Mathf.RadToDeg(cameraRotation.Y), Mathf.RadToDeg(cameraRotation.Z));
-            //GD.Print("Camera angle: " + directionInEulerForDebug);
-            Quaternion quat = Quaternion.FromEuler(cameraRotation);
-            Vector3 forwardDir = -new Basis(quat).Z;
-
-            Vector3 startPosition = playerBody.GlobalPosition;
-
-            // Calculate the end position for the ray
-            float rayLength = 100f; // Define how far you want to shoot the ray
-            Vector3 endPosition = startPosition + forwardDir * rayLength;
-
-            // Create the raycast parameters
-            var spaceState = GetViewport().World3D.DirectSpaceState;
-            var rayQuery = PhysicsRayQueryParameters3D.Create(startPosition, endPosition);
-
-            // Perform the raycast
-            var result = spaceState.IntersectRay(rayQuery);
-
-            // Check for collisions
-            if (result.Count > 0)
+            if (!ClientFunctions.IsClientDraggingPet(petClient, out draggedPet) || !ClientFunctions.draggingLocally)
             {
-                Node collider = (Node)result["collider"];
-
-                if (collider.Name == "MockCharacterBody3D" || collider.Name == "PlayerMock")
+                PetObject clickedPet = null;
+                if (ClientFunctions.IsPetInPoint(p, out clickedPet))
                 {
-                    Vector3 position = (Vector3)result["position"];
-
-                    PacketData shootPacket = PacketFunctions.CreatePacket(PacketType.WEAPON_SHOOT, ref user.tick,
-                   serverLastKnownMovementTag.ToString(),
-                   GeneralFunctions.getStringFromVector3(forwardDir));
-                    //For example a time tag of '68' would mean that the server has to check what were other clients doing when this one had tag 68.
-                    PacketFunctions.Send(shootPacket);
+                    Point objCenter = clickedPet.Center;
+                    InstantiateParticle("Particle_Heart", objCenter.X, objCenter.Y);
                 }
-
-
-                // Additional logic for what happens when a target is hit
             }
+            else
+            {
+                //Drag package contains.
+                // [0] id of owner of dragged pet
+                // [1] position to drag it to in pixels 
 
-            //GD.Print("Forward Vector Z: " + forwardDir);
+                Rectangle petRect = draggedPet.GetRect();
+                Point dragPosition = new Point(p.X - (petRect.Width / 2), 1080 - (p.Y + draggedPet.GetRect().Height / 2));
+
+                string stringedId = draggedPet.GetOwnerId().ToString();
+                PacketData packet = PacketFunctions.CreatePacket(PacketType.MOVEMENT_DRAG, ref user.tick,
+                stringedId,
+                GeneralFunctions.getStringFromVector2(new Vector2(dragPosition.X, dragPosition.Y)));
+
+                DirtyRegionHandler.InvalidateRectangle(draggedPet.GetValidInvalidateRect());
+                draggedPet.SetPositionTo(dragPosition.X, dragPosition.Y);
 
 
-        }*/
+                PacketFunctions.Send(packet, false);
+            }
+        }
     }
 }

@@ -55,6 +55,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
                 double changeBehaviourChance = ChangeBehaviourRatePerSecond * modifier * deltaSinceLastPos;
                 if(rand.NextDouble() < changeBehaviourChance)
                 {
+                    Narrator.Log("Changing behaviour of " + pet.GetName());
                     double roll = rand.NextDouble();
 
                     if(roll < pet.SitChance)

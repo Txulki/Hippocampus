@@ -48,7 +48,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking
         {
             this.pet = new PetObject("cat", name, 500, 0);
             pet.SetOwner(this);
-            GameCore.gameObjects.Add(pet);
+            GameCore.toAddObjects.Add(pet);
         }
         public bool HasPet()
         {

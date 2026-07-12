@@ -8,6 +8,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
 {
     class Narrator
     {
+        private static readonly object _lock = new();
+
         private static readonly string LogFilePath =
             Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "log.txt");
 
@@ -32,9 +34,12 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             {
                 
                 string line = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {message}";
-                File.AppendAllText(LogFilePath, line + Environment.NewLine);
-                amountWritten++;
-                if (amountWritten == 1) Reset();
+
+                lock (_lock)
+                {
+                    amountWritten++;
+                    if (amountWritten == 1) Reset();
+                }
             }
             catch
             {
