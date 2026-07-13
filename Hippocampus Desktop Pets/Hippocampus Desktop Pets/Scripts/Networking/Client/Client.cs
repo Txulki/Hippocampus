@@ -261,6 +261,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             int playerId = int.Parse(packet.messageParts[0]);
 
             PetObject pet = null;
+            PetClient netObject = null;
             if (playerId == id)
             {
 
@@ -268,7 +269,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             }
             else
             {
-                (bool found, PetClient netObject) = ClientFunctions.GetClientFromID(playerId);
+                (bool found, netObject) = ClientFunctions.GetClientFromID(playerId);
                 PetClient clData = (PetClient)netObject;
                 if (found)
                 {
@@ -282,19 +283,22 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             if(pet != null)
             {
                 //If player is currently dragging pet then the player's movement is authoritative
-                bool isDragged = pet.IsBeingDragged(out PetClient draggedBy);
-                bool thisDrag = false;
-                if (isDragged && draggedBy.id == petClient.id) thisDrag = true;
-                
                 if(int.TryParse(packet.messageParts[5], out int packetPetController))
                 {
-                    if (packetPetController == petClient.id)
+                    if (packetPetController != -1)
                     {
-                        isDragged = true;
-                        thisDrag = true;
+                        pet.SetDragger(packetPetController);
                     }
-                    else if (packetPetController != -1) isDragged = true;
+                    else if (pet.IsBeingDragged(out PetClient dragger) && dragger.id != petClient.id)
+                    {
+                        pet.SetDragger(null);
+                    }
                 }
+
+                //Update drag state:
+                bool isDragged = pet.IsBeingDragged(out PetClient draggedBy);
+                bool draggedBySelf = isDragged && draggedBy.id == petClient.id;
+                
                 
                 //First we get the new rotation;
                 if(bool.TryParse(packet.messageParts[2], out bool receivedState))
@@ -305,7 +309,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                 }
                 
                 //Dragged by another one and was not dragged before
-                if(!thisDrag && isDragged) 
+                if(!draggedBySelf && isDragged) 
                 {
                     //Set the current movement authoritative referents
                     pet.oldPos = pet.GetPosition();
@@ -341,7 +345,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     pet.SetAnim(serverAnim);
                 }
                 //Movement
-                else if (!thisDrag && !pet.wasDragged)
+                else if (!draggedBySelf && !pet.wasDragged)
                 {
                     //Set the current movement authoritative referents
                     pet.oldPos = pet.currentAuthoritativePos;
@@ -379,7 +383,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     string serverAnim = packet.messageParts[3];
                     pet.SetAnim(serverAnim);
                 }
-                else if(!thisDrag && pet.wasDragged)
+                else if(!draggedBySelf && pet.wasDragged)
                 {
                     pet.oldPos = pet.GetPosition();
                     pet.oldPosPack = pet.currentAuthoritativePack;
@@ -414,7 +418,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     pet.SetAnim(serverAnim);
 
                 }
-                else if(thisDrag)
+                else if(draggedBySelf)
                 {
                     //Set the current movement authoritative referents.
                     pet.oldPos = pet.GetPosition();
@@ -434,7 +438,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     pet.StopInterpolation();
                 }
 
-                if(!thisDrag && !isDragged)
+                if(!draggedBySelf && !isDragged)
                 {
                     pet.wasDragged = false;
                 }

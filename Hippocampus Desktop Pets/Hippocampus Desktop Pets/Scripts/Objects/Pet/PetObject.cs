@@ -1,6 +1,7 @@
 ﻿using Hippocampus_Desktop_Pets.Scripts.Core;
 using Hippocampus_Desktop_Pets.Scripts.Networking;
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Diagnostics;
@@ -18,7 +19,10 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects.Pet
         protected string name;
 
         private int speed = 30;
+
         private PetClient controlledBy = null;
+        public PetClient Dragger { get { return controlledBy; } }
+
 
         public PetObject(string objectJson, string name, int x, int y) : base(objectJson, x, y, GameObjectType.Pet)
         {
@@ -63,6 +67,14 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects.Pet
         {
             this.controlledBy = dragger;
         }
+
+        public void SetDragger(int draggerId)
+        {
+            (bool found, PetClient client) = ClientFunctions.GetClientFromID(draggerId);
+            if (client == null) return;
+            else this.controlledBy = client;
+        }
+
         public void SetOwner(PetClient owner)
         {
             this.owner = owner;

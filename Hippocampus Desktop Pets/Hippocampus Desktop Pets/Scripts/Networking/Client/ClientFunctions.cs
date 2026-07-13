@@ -222,9 +222,9 @@ public static class ClientFunctions
     public static void StopDrag(PetObject pet/*, Point endDragPosition*/)
     {
         PetObject draggedPet = null;
+        draggingLocally = false;
         if (IsClientDraggingPet(self, out draggedPet))
         {
-            draggingLocally = false;
             (int x, int y) = pet.GetPosition();
             PacketData packet = PacketFunctions.CreatePacket(PacketType.MOVEMENT_END_DRAG, ref user.tick, pet.GetOwnerId().ToString(), GeneralFunctions.getStringFromVector2(new Vector2(x, y)));
             PacketFunctions.Send(packet, false);
