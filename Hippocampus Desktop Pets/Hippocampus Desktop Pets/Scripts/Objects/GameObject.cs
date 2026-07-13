@@ -31,6 +31,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
 
         private static readonly Dictionary<string, GameObjectData> objectDataCache = new();
         private static readonly Dictionary<string, Image> imageCache = new();
+        private static readonly Dictionary<string, Image> flippedImageCache = new();
 
         //Position:
         private int _x;
@@ -105,25 +106,37 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
             };
 
             animations = new Dictionary<string, List<Image>>();
+            animationsFlipped = new Dictionary<string, List<Image>>();
 
             foreach (var animation in gameObjectData.Animations)
             {
                 List<Image> animationFrames = new List<Image>();
+                List<Image> flippedFrames = new List<Image>();
+
                 foreach (var framePath in animation.Value)
                 {
                     if (!imageCache.TryGetValue(framePath, out Image scaled))
                     {
                         using Image original = Image.FromFile($"Assets/{framePath}.png");
+
                         scaled = ResizeImage(
                             original,
                             (int)(original.Width * GameCore.screenRatio * 4),
                             (int)(original.Height * GameCore.screenRatio * 4));
 
                         imageCache[framePath] = scaled;
+
+                        Bitmap flipped = new Bitmap(scaled);
+                        flipped.RotateFlip(RotateFlipType.RotateNoneFlipX);
+                        flippedImageCache[framePath] = flipped;
                     }
-                    animationFrames.Add(scaled);
+
+                    animationFrames.Add(imageCache[framePath]);
+                    flippedFrames.Add(flippedImageCache[framePath]);
                 }
+
                 animations.Add(animation.Key, animationFrames);
+                animationsFlipped.Add(animation.Key, flippedFrames);
             }
 
             animationSpeeds = new Dictionary<string, int>();
@@ -140,33 +153,9 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
             List<Image> currentAnim;
             animations.TryGetValue(currentAnimation, out currentAnim);
             sprite = currentAnim[0];
-
-            GenerateFlippedAnimations();
         }
 
-        public void GenerateFlippedAnimations()
-        {
-            animationsFlipped = new Dictionary<string, List<Image>>();
 
-            foreach (var kvp in animations)
-            {
-                string key = kvp.Key;
-                List<Image> originalFrames = kvp.Value;
-
-                List<Image> flippedFrames = new List<Image>();
-
-                foreach (var img in originalFrames)
-                {
-                    // Create a copy so you don't modify the original
-                    Bitmap flipped = new Bitmap(img);
-                    flipped.RotateFlip(RotateFlipType.RotateNoneFlipX);
-
-                    flippedFrames.Add(flipped);
-                }
-
-                animationsFlipped[key] = flippedFrames;
-            }
-        }
 
         public virtual void SpecialRender()
         {
