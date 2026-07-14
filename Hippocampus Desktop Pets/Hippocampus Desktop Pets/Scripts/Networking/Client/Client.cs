@@ -240,7 +240,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
         //Server client objs
         //=====
 
-
         private void PettingUpdateProcess(PetObject pet, bool serverPetting)
         {
             pet.Petting = serverPetting;

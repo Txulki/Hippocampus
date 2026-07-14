@@ -119,7 +119,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             //  PackageType  ;   TimeTag   ;  SpecificParts
             //      (int)    ;    (int)     ;   (string[])
 
-            PacketData packet = PacketFunctions.TurnReceivedIntoPacketData(Message);
+            if (PacketFunctions.TurnReceivedIntoPacketData(Message) is not PacketData packet) return; 
             //Narrator.Log("server received: " + Message + " type: " + packet.type);
 
             Narrator.Log("Server received: " + packet.type.ToString());

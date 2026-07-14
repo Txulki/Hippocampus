@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj": {}
+    "C:\\Users\\Shulky\\Documents\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj": {}
   },
   "projects": {
-    "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj": {
+    "C:\\Users\\Shulky\\Documents\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj",
+        "projectUniqueName": "C:\\Users\\Shulky\\Documents\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj",
         "projectName": "Hippocampus Desktop Pets",
-        "projectPath": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj",
-        "packagesPath": "C:\\Users\\shulky\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\obj\\",
+        "projectPath": "C:\\Users\\Shulky\\Documents\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj",
+        "packagesPath": "C:\\Users\\Shulky\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Shulky\\Documents\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\shulky\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Shulky\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -75,7 +75,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.315/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

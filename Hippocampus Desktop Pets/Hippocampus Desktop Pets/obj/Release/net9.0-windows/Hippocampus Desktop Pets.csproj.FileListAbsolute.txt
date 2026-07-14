@@ -105,3 +105,6 @@ C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocamp
 C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\obj\Release\net9.0-windows\ref\Hippocampus Desktop Pets.dll
 C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Release\net9.0-windows\Assets\particle\heart\heart0.png
 C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Release\net9.0-windows\Objects\Particle_Heart.json
+C:\Users\Shulky\Documents\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\obj\Release\net9.0-windows\Hippocampus Desktop Pets.sourcelink.json
+C:\Users\Shulky\Documents\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Release\net9.0-windows\Assets\particle\heart\heart0.png
+C:\Users\Shulky\Documents\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Release\net9.0-windows\Objects\Particle_Heart.json
