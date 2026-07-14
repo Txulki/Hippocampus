@@ -353,19 +353,19 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     float moveDist = Vector2.Distance(oldPosition, newPosition);
                     pet.amountToMove = moveDist;
 
-                    if (moveDist < 5 || pet.oldPosPack == DateTime.MinValue)
+                    /*if (moveDist < 5 || pet.oldPosPack == DateTime.MinValue)
                     { //Small difference, just teleport{
-                        pet.StopInterpolation();
-                        pet.SetPositionTo(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2);
+                        //pet.StopInterpolation();
+                        //pet.SetPositionTo(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2);
                     }
                     else //Big difference, interpolate
                     {
-
+                    */
                         TimeSpan diff = pet.currentAuthoritativePack - pet.oldPosPack;
                         pet.StartInterpolation(new Vector2(pet.oldPos.Item1, pet.oldPos.Item2),
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
                                                diff.TotalSeconds);
-                    }
+                    //}
                     //Animation
                     string serverAnim = packet.messageParts[3];
                     pet.SetAnim(serverAnim);
@@ -380,7 +380,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     pet.LastDrag = DragType.None;
 
                     DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
-                    pet.SetPositionTo(pet.oldPos.Item1, pet.oldPos.Item2);
+                    //pet.SetPositionTo(pet.oldPos.Item1, pet.oldPos.Item2);
 
                     Vector2 oldPosition = new Vector2(pet.oldPos.Item1, pet.oldPos.Item2);
                     Vector2 newPosition = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
@@ -393,19 +393,19 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
 
 
-                    if (moveDist < 5 || pet.oldPosPack == DateTime.MinValue)
-                    { //Small difference, just teleport{*/
+                  /*  if (moveDist < 5 || pet.oldPosPack == DateTime.MinValue)
+                    { //Small difference, just teleport{
                         pet.StopInterpolation();
                         pet.SetPositionTo(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2);
                     }
                     else //Big difference, interpolate
-                    {
+                    {*/
                         TimeSpan diff = pet.currentAuthoritativePack - pet.oldPosPack;
                         Debug.WriteLine(diff);
                         pet.StartInterpolation(new Vector2(pet.oldPos.Item1, pet.oldPos.Item2),
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
                                                diff.TotalSeconds);
-                    }
+                   // }
                     //Animation
                     string serverAnim = packet.messageParts[3];
                     pet.SetAnim(serverAnim);
@@ -429,18 +429,18 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
 
 
-                    if (moveDist < 5 || pet.oldPosPack == DateTime.MinValue)
-                    { //Small difference, just teleport{*/
+                    /*if (moveDist < 5 || pet.oldPosPack == DateTime.MinValue)
+                    { //Small difference, just teleport{
                         pet.StopInterpolation();
                         pet.SetPositionTo(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2);
-                    }
-                    else //Big difference, interpolate
-                    {
+                    }*/
+                    /*else //Big difference, interpolate
+                    {*/
                         TimeSpan diff = pet.currentAuthoritativePack - pet.oldPosPack;
                         pet.StartInterpolation(new Vector2(pet.oldPos.Item1, pet.oldPos.Item2),
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
                                                diff.TotalSeconds);
-                    }
+                    //}
                     //Animation
                     string serverAnim = packet.messageParts[3];
                     pet.SetAnim(serverAnim);
