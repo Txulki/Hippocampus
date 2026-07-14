@@ -92,6 +92,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             {
                 if (self.status == Client.ClientStatus.CONNECTING || self.status == Client.ClientStatus.CONNECTED)
                 {
+                    self.ProcessTimers(deltaTime);
                     self.ReadMessageQueue();
 
                     if (GeneralFunctions.isTimerOverTimeoutDelta(ref self.acknowledgementResendTimer, deltaTime, 0.1f))
@@ -139,6 +140,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
 
             window.Invoke(() => window.InvalidateRegion());
         }
+
+
 
         private static void StartGame()
         {

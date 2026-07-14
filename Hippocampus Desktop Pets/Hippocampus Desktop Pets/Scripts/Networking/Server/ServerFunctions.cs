@@ -171,6 +171,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             // [3] pet current animation
             // [4] time tag of the last time pet was dragged
             // [5] id of the client dragging the pet, (-1 if none)
+            // [6] boolean indicating if pet is being petted
             long currentServerTicks = DateTime.Now.Ticks;
 
             foreach (ServerClient clData in server.connectedUsers)
@@ -186,7 +187,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
                     pet.IsFlipped().ToString(), //Flipped
                     pet.GetAnim(), //Current animation
                     clData.typesTimesLog[(int)PacketType.MOVEMENT_DRAG].millisecondsTimeTag.ToString(),
-                    draggerId.ToString());
+                    draggerId.ToString(),
+                    pet.Petting.ToString());
                
                     
 
@@ -297,7 +299,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             ServerClient toReturn = null;
             foreach (ServerClient clData in server.connectedUsers)
             {
-                Debug.WriteLine("Client with id: " + id + " in database as: " + clData.id);
                 if (clData.id.Equals(id))
                 {
                     isClientIn = true;

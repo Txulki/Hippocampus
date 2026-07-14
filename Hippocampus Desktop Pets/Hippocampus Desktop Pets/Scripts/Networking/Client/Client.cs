@@ -37,6 +37,13 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
         public PetClient petClient = null;
         internal double acknowledgementResendTimer;
 
+        //Timer to indicate current amount of time that pet has been petted continously.
+        private static double _pettingTimer = 0f;
+        public static double PettingTimer { get { return _pettingTimer; } }
+
+        private const double PETTING_MINIMUM_TIME = 0.75f; //Minimum amount of time it needs to be petted
+        private static bool petting = false;
+
         private void SetId(int id)
         {
             if (petClient != null) petClient.id = id;
@@ -208,23 +215,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             Console.WriteLine("Client verified");
 
             status = ClientStatus.CONNECTED;
-
-            /*var scene = ResourceLoader.Load<PackedScene>("res://Scenes/world.tscn");
-            GetTree().ChangeSceneToPacked(scene);*/
-
-            /*Node changedScene = GetTree().CurrentScene;
-            GD.Print(changedScene);*/
-
-            /*Node player = ResourceLoader.Load<PackedScene>("res://Scenes/player.tscn").Instantiate();
-            GetTree().Root.AddChild(player);
-
-            playerObj = player;
-            playerBody = playerObj.GetChild<CharacterBody3D>(0);
-            playerController = playerObj.GetChild<PlayerController>(0);
-            playerController.cl = this;
-
-            HUD = ResourceLoader.Load<PackedScene>("res://Scenes/hud.tscn").Instantiate();
-            GetTree().Root.AddChild(HUD);*/
         }
 
         //GAME OBJECT INSTANTIATING.
@@ -248,13 +238,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
         //Server client objs
         //=====
 
-        //Particle system:
-        private void InstantiateParticle(string json, int x, int y)
-        {
-            Particle particle = new Particle("Particle_Heart", x, y, new ParticleSettings { AngleBounds = (-20, 20), Lifetime = 1.2f, OffsetBoundsX = (-30, 30), OffsetBoundsY = (-15, -10), SpeedBounds = (0, 0) });
-            GameCore.toAddObjects.Add(particle);
-        }
 
+        private void PettingUpdateProcess(PetObject pet, bool serverPetting)
+        {
+            pet.Petting = serverPetting;
+        }
 
         public void MovementUpdateProcess(PacketData packet)
         {
@@ -282,14 +270,21 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
 
             if(pet != null)
             {
+                //Petting behaviour for pets:
+                if (bool.TryParse(packet.messageParts[6], out bool serverPetted))
+                {
+                    PettingUpdateProcess(pet, serverPetted);
+                }
+               
+
                 //If player is currently dragging pet then the player's movement is authoritative
-                if(int.TryParse(packet.messageParts[5], out int packetPetController))
+                if (int.TryParse(packet.messageParts[5], out int packetPetController))
                 {
                     if (packetPetController != -1)
                     {
                         pet.SetDragger(packetPetController);
                     }
-                    else if (pet.IsBeingDragged(out PetClient dragger) && dragger.id != petClient.id)
+                    else if (pet.IsBeingDragged(out PetClient dragger) && (dragger.id != petClient.id)) //Null dragger case
                     {
                         pet.SetDragger(null);
                     }
@@ -470,6 +465,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             }
         }
 
+
+
         public void LeftClickedScene(MouseEventArgs e)
         {
             Point p = e.Location;
@@ -477,7 +474,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             PetObject clickedPet = null;
             if(ClientFunctions.IsPetInPoint(p, out clickedPet))
             {
-                Debug.WriteLine(clickedPet.GetName());
                 ClientFunctions.StartDrag(clickedPet);
             }
         }
@@ -487,6 +483,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             Point p = e.Location;
 
             PetObject draggedPet = null;
+            ClientFunctions.draggingLocally = false;
             if(ClientFunctions.IsClientDraggingPet(petClient, out draggedPet))
             {
                 /*Rectangle petRect = draggedPet.GetRect();
@@ -498,9 +495,33 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             if (raisedPet == null) return;*/
         }
 
+
+        //Update timers that rely on deltaTime.
+        public void ProcessTimers(double deltaTime)
+        {
+            if (petting) _pettingTimer += deltaTime;
+            else ResetPettingTimer();
+        }
+
+        private void ResetPettingTimer() { _pettingTimer = 0; } //Reset PettingTimer
+
+        private void PettingPet(PetObject pettedPet)
+        {
+            if(PettingTimer > PETTING_MINIMUM_TIME)
+            {
+                //Point objCenter = pettedPet.Center;
+                //InstantiateParticle("Particle_Heart", objCenter.X, objCenter.Y);
+
+                PacketData packet = PacketFunctions.CreatePacket(PacketType.PETTING, ref user.tick, pettedPet.GetOwnerId().ToString());
+                PacketFunctions.Send(packet, false);
+                ResetPettingTimer();
+            }
+        }
+
         public void MoveLeftClickedScene(MouseEventArgs e)
         {
             Point p = e.Location; //We get the point to drag the pet to
+            petting = false;
 
             PetObject draggedPet = null; //Get the currently dragged pet if any
             if (!ClientFunctions.IsClientDraggingPet(petClient, out draggedPet) || !ClientFunctions.draggingLocally)
@@ -508,8 +529,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                 PetObject clickedPet = null;
                 if (ClientFunctions.IsPetInPoint(p, out clickedPet))
                 {
-                    Point objCenter = clickedPet.Center;
-                    InstantiateParticle("Particle_Heart", objCenter.X, objCenter.Y);
+                    petting = true;
+                    PettingPet(clickedPet);
                 }
             }
             else

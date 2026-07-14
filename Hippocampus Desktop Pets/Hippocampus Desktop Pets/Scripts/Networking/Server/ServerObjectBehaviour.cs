@@ -41,8 +41,9 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             foreach (ServerClient clData in server.connectedUsers)
             {
                 PetNetObject pet = clData.pet;
+                if (pet.Petting) pet.PettingTimer += deltaSinceLastPos;
 
-                if(pet.HasDragger() && !pet.IsFloored()) {
+                if (pet.HasDragger() && !pet.IsFloored()) {
                     return;
                 }
 

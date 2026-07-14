@@ -196,6 +196,13 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
                         Drag(client, packet);
                     }
                     break;
+                case PacketType.PETTING:
+                    if (loggedIn)
+                    {
+                        Petting(client, packet);
+                        Debug.WriteLine("Client petting pet");
+                    }
+                    break;
                 case PacketType.ACKNOWLEDGEMENT:
                     Narrator.Log("Server: received acknowledgement");
                     PacketFunctions.ProcessAcknowledgement(sv, packet);
@@ -208,11 +215,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
 
         }
 
-
         //Drag functions
         private void StartDrag(ServerClient client, PacketData packet)
         {
             int dragId = int.Parse(packet.messageParts[0]);
+            Debug.WriteLine($"StartDrag: {client.id} -> pet {dragId}");
             ServerClient foundClient = null;
             ServerFunctions.GetClientFromID(dragId, out foundClient);
 
@@ -222,15 +229,22 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
                 pet.SetDragger(client);
             }
         }
+
+        private void SendEndDragPacket(ServerClient client)
+        {
+            PacketData endDragPacket = PacketFunctions.CreatePacket(PacketType.MOVEMENT_END_DRAG, ref tick, "");
+            ServerFunctions.Send(endDragPacket, client);
+        }
         private void StopDrag(ServerClient client, PacketData packet)
         {
             int dragId = int.Parse(packet.messageParts[0]);
+            Debug.WriteLine($"StopDrag: {client.id}");
             ServerClient foundClient = null;
             ServerFunctions.GetClientFromID(dragId, out foundClient);
 
             //New drag position:
             Vector2 dragPos = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
-            Narrator.Log("Drag of pet with id: " + dragId + " with pos: " + dragPos.ToString());
+            Debug.WriteLine("Drag of pet with id: " + dragId + " with pos: " + dragPos.ToString());
 
             PetNetObject pet = foundClient.pet;
             
@@ -238,8 +252,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             {
                 pet.SetPosition(dragPos);
                 pet.SetDragger(null);
-                PacketData endDragPacket =  PacketFunctions.CreatePacket(PacketType.MOVEMENT_END_DRAG, ref tick, "");
-                ServerFunctions.Send(endDragPacket, client);
+                SendEndDragPacket(client);
             }
         }
         private void Drag(ServerClient client, PacketData packet)
@@ -248,8 +261,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             int dragId = int.Parse(packet.messageParts[0]);
             //New drag position:
             Vector2 dragPos = GeneralFunctions.getVector2FromString(packet.messageParts[1]); 
-
-            Narrator.Log("Drag of pet with id: " + dragId + " with pos: " + dragPos.ToString());
 
             ServerClient foundClient = null;
             ServerFunctions.GetClientFromID(dragId, out foundClient);
@@ -262,6 +273,24 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             if(pet.HasDragger() && pet.GetDragger().id == client.id)
             {
                 pet.SetPosition(dragPos);
+            }
+            else
+            {
+                SendEndDragPacket(client);
+            }
+        }
+
+        //Petting
+        private void Petting(ServerClient client, PacketData packet)
+        {
+            //Get the client ID of the owner of the petted pet
+            int dragId = int.Parse(packet.messageParts[0]);
+
+            //If petted pet's owner is not null
+            if(ServerFunctions.GetClientFromID(dragId, out ServerClient foundClient) && foundClient != null)
+            {
+                PetNetObject petObj = foundClient.pet;
+                petObj.Petting = true;
             }
         }
     }

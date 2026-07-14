@@ -23,10 +23,38 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects.Pet
         private PetClient controlledBy = null;
         public PetClient Dragger { get { return controlledBy; } }
 
+        //Petting behaviour
+        private bool _petting = false;
+        private double _pettingTimer = 0;
+        private const double PETTING_TRESHOLD = 0.15f;
+        private double PettingTimer { get { return _pettingTimer; } 
+            set {
+                _pettingTimer = value;
+                while (_pettingTimer >= PETTING_TRESHOLD)
+                {
+                    _pettingTimer -= PETTING_TRESHOLD;
+                    ClientFunctions.PettingParticle(this.Center.X, this.Center.Y);
+                }
+            } 
+        }
+        public bool Petting { get { return _petting; } 
+            set { _petting = value; }
+        }
+
 
         public PetObject(string objectJson, string name, int x, int y) : base(objectJson, x, y, GameObjectType.Pet)
         {
             this.name = name;
+        }
+
+        //MovementUpdate specific to PetObject that also runs AuthoritativeObject MovementUpdates
+        public override void MovementUpdate(double deltaTime)
+        {
+            if (Petting)
+            {
+                PettingTimer += deltaTime;
+            }
+            base.MovementUpdate(deltaTime);
         }
 
         public override void SpecialRender()

@@ -20,7 +20,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             try
             {
                 File.WriteAllText(LogFilePath, string.Empty);
-                Log("Narrator reset.");
             }
             catch
             {
@@ -32,18 +31,21 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
         {
             try
             {
-                
-                string line = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {message}";
+                string line = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] {message}";
 
                 lock (_lock)
                 {
+                    //File.AppendAllText("log.txt", line + Environment.NewLine);
+
                     amountWritten++;
-                    if (amountWritten == 1) Reset();
+
+                    if (amountWritten == 1)
+                        Reset();
                 }
             }
             catch
             {
-                // Intentionally ignored – logging should never crash the app
+                // Logging should never crash the application.
             }
         }
     }

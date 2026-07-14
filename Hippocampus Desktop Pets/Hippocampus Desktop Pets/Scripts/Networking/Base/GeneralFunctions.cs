@@ -23,7 +23,7 @@ public static class GeneralFunctions
 
 	public static PacketData[] InitializePacketArrayPerType()
 	{
-		PacketData[] newPacketArray = new PacketData[10];
+		PacketData[] newPacketArray = new PacketData[15];
 
 		for(int i = 0; i < newPacketArray.Length; i++)
 		{

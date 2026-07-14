@@ -36,6 +36,32 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server.NetObject
 
         public Vector2 GetPosition() { return new Vector2(this.x, this.y); }
 
+        //Petting
+        private bool _petting = false;
+        private double _pettingTimer = 0f;
+        private const double END_PETTING_TIMER = 1f;
+
+        public bool Petting { 
+            get { return _petting; } 
+            set { 
+                _petting = value;
+                PettingTimer = 0;
+            } 
+        }
+        public double PettingTimer
+        {
+            get { return _pettingTimer; }
+            set
+            {
+                _pettingTimer = value;
+                if(_pettingTimer >= END_PETTING_TIMER)
+                {
+                    _pettingTimer = 0f;
+                    Petting = false;
+                }
+            }
+        }
+
         public PetNetObject(string name) : base()
         {
             this.name = name;

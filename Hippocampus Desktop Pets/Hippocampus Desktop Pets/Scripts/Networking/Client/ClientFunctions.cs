@@ -1,6 +1,7 @@
 using Hippocampus_Desktop_Pets.Scripts.Core;
 using Hippocampus_Desktop_Pets.Scripts.Networking;
 using Hippocampus_Desktop_Pets.Scripts.Networking.Base;
+using Hippocampus_Desktop_Pets.Scripts.Objects;
 using Hippocampus_Desktop_Pets.Scripts.Objects.Pet;
 using System;
 using System.Collections.Generic;
@@ -206,6 +207,18 @@ public static class ClientFunctions
         return false;
     }
 
+    //Particle system:
+    public static void InstantiateParticle(string json, int x, int y)
+    {
+        Particle particle = new Particle(json, x, y, new ParticleSettings { AngleBounds = (-20, 20), Lifetime = 1.2f, OffsetBoundsX = (-30, 30), OffsetBoundsY = (-15, -10), SpeedBounds = (0, 0) });
+        GameCore.toAddObjects.Add(particle);
+    }
+
+    public static void PettingParticle(int x, int y)
+    {
+        InstantiateParticle("Particle_Heart", x, y);
+    }
+
     public static void StartDrag(PetObject pet)
     {
         if (pet.IsBeingDragged(out PetClient dragger) == false)
@@ -222,7 +235,6 @@ public static class ClientFunctions
     public static void StopDrag(PetObject pet/*, Point endDragPosition*/)
     {
         PetObject draggedPet = null;
-        draggingLocally = false;
         if (IsClientDraggingPet(self, out draggedPet))
         {
             (int x, int y) = pet.GetPosition();

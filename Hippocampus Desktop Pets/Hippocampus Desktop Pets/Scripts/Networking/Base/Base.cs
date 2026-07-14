@@ -23,7 +23,9 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
 
 		MOVEMENT_START_DRAG = 7,
 		MOVEMENT_END_DRAG = 8, 
-		MOVEMENT_DRAG = 9
+		MOVEMENT_DRAG = 9,
+
+		PETTING = 10,
 	}
 
 	public struct PacketData

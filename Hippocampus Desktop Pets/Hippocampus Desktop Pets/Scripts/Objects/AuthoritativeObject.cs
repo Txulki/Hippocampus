@@ -85,7 +85,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 StopInterpolation();
                 return;
             }*/
-            Debug.WriteLine("working=");
             DirtyRegionHandler.InvalidateRectangle(this.GetValidInvalidateRect());
             DisplaceX(vel.X * deltaTime);
             DisplaceY(vel.Y * deltaTime);

@@ -38,7 +38,7 @@ namespace Hippocampus_Desktop_Pets
                         drawRect.Intersect(Screen.PrimaryScreen.WorkingArea);
 
                         e.Graphics.DrawImageUnscaledAndClipped(gameObject.GetSprite(), drawRect);
-                        e.Graphics.ResetClip();
+                       // e.Graphics.ResetClip();
 
                         GameObjectType type = gameObject.GetGameObjectType();
                         switch (type)
@@ -94,7 +94,6 @@ namespace Hippocampus_Desktop_Pets
             {
                 base.OnMouseDown(e);
 
-                Debug.WriteLine("Clicked at position: " + e.Location);
 
                 if (e.Button == MouseButtons.Left) //Clicking
                 {
@@ -119,7 +118,6 @@ namespace Hippocampus_Desktop_Pets
 
                 if(e.Button == MouseButtons.Left)
                 {
-                    Debug.WriteLine("Raised left mouse button");
                     if(GameCore.IsClientUp())
                     {
                         GameCore.self.LeftRaisedScene(e);
