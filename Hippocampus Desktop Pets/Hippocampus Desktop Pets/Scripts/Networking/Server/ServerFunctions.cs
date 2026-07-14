@@ -190,8 +190,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
                     draggerId.ToString(),
                     pet.Petting.ToString());
 
-                Debug.WriteLine("Dragged by: " + draggerId.ToString());
-                    
 
                 //We log in a new entry for each client. This means players will keep the following log:
                 //At Time (Amount of DateTime.Now.Ticks), we only had info from player up to TimeTag X, so at that time we know that that player would be seen by other clients in clBody.Position.

@@ -61,9 +61,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj",
-      "projectName": "Hippocampus Desktop Pets",
-      "projectPath": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj",
+      "projectUniqueName": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\SecondClient.csproj",
+      "projectName": "SecondClient",
+      "projectPath": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\SecondClient.csproj",
       "packagesPath": "C:\\Users\\shulky\\.nuget\\packages\\",
       "outputPath": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\obj\\",
       "projectStyle": "PackageReference",

@@ -28,7 +28,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
 
         private Vector2 interpolateVelocity = Vector2.Zero;
         private bool interpolate = false;
-        private Vector2 interpolateEndPos = Vector2.Zero;
+
+        //Interpolate starting and end positions for current interpolation:
+        private Vector2 interpolateStart = Vector2.Zero;
+        private Vector2 interpolateEnd = Vector2.Zero;
+
         private double interpolateTime = 0.0f;
 
         private double currentInterpolateTime;
@@ -65,11 +69,14 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 return;
             }
 
+            time = 0.10f;
             Narrator.Log("New interpolation START ");
             currentInterpolateTime = 0.0f;
             interpolateTime = time;
             interpolateVelocity = (end - start) / (float)time;
-            interpolateEndPos = end;
+
+            interpolateStart = start;
+            interpolateEnd = end;
             interpolate = true;
         }
 
@@ -82,24 +89,22 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
 
         protected virtual void Interpolate(Vector2 vel, double deltaTime)
         {
-            Narrator.Log("Interpolating with: " +
-                "Delta time: " + deltaTime + "\n" +
-                "Velocity: x: " + vel.X + " y: " + vel.Y + "\n");
-            /*float dist = Vector2.Distance(new Vector2(this.rect.X, this.rect.Y), interpolateEndPos);
-            if (dist < 5f)
-            {
-                StopInterpolation();
-                return;
-            }*/
-            DirtyRegionHandler.InvalidateRectangle(this.GetValidInvalidateRect());
-            DisplaceX(vel.X * deltaTime);
-            DisplaceY(vel.Y * deltaTime);
+            double remaining = interpolateTime - currentInterpolateTime;
 
-            currentInterpolateTime += deltaTime;
-            if (interpolateTime <= currentInterpolateTime)
+            double step = Math.Min(deltaTime, remaining);
+
+            DirtyRegionHandler.InvalidateRectangle(this.GetValidInvalidateRect());
+            DisplaceX(vel.X * step);
+            DisplaceY(vel.Y * step);
+
+            currentInterpolateTime += step;
+
+            if (currentInterpolateTime >= interpolateTime)
             {
+                SetPositionTo((int)interpolateEnd.X,
+                              (int)interpolateEnd.Y);
+
                 StopInterpolation();
-                return;
             }
         }
 

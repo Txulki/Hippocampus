@@ -391,7 +391,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     else //Big difference, interpolate
                     {*/
                         TimeSpan diff = pet.currentAuthoritativePack - pet.oldPosPack;
-                        Debug.WriteLine(diff);
                         pet.StartInterpolation(new Vector2(pet.oldPos.Item1, pet.oldPos.Item2),
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
                                                diff.TotalSeconds);
