@@ -283,13 +283,14 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
         private void Petting(ServerClient client, PacketData packet)
         {
             //Get the client ID of the owner of the petted pet
-            int dragId = int.Parse(packet.messageParts[0]);
+            int pettedId = int.Parse(packet.messageParts[0]);
 
             //If petted pet's owner is not null
-            if(ServerFunctions.GetClientFromID(dragId, out ServerClient foundClient) && foundClient != null)
+            if(ServerFunctions.GetClientFromID(pettedId, out ServerClient foundClient) && foundClient != null)
             {
                 PetNetObject petObj = foundClient.pet;
-                petObj.Petting = true;
+
+                if (!petObj.HasDragger()) petObj.Petting = true;
             }
         }
     }

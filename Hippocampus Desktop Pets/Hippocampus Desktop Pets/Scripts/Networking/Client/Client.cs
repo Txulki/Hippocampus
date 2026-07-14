@@ -42,6 +42,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
         public static double PettingTimer { get { return _pettingTimer; } }
 
         private const double PETTING_MINIMUM_TIME = 0.75f; //Minimum amount of time it needs to be petted
+        private const double PETTING_DECAY = 0.1f;
         private static bool petting = false;
 
         private void SetId(int id)
@@ -499,7 +500,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
         public void ProcessTimers(double deltaTime)
         {
             if (petting) _pettingTimer += deltaTime;
-            else ResetPettingTimer();
+            if(!petting)
+            {
+                if (_pettingTimer >= PETTING_DECAY) _pettingTimer -= PETTING_DECAY;
+                else ResetPettingTimer();
+            }
         }
 
         private void ResetPettingTimer() { _pettingTimer = 0; } //Reset PettingTimer
