@@ -7,6 +7,14 @@
       "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\client\\client.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\packetfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\packetfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\core\\dirtyregionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\core\\dirtyregionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\objects\\authoritativeobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\objects\\authoritativeobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -17,10 +25,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\core\\gamecore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\core\\gamecore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\core\\dirtyregionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\core\\dirtyregionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\objects\\pet\\petobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -79,10 +83,6 @@
       "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\objects\\clientsideobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\packetfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\packetfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\udpuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\udpuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -124,7 +124,7 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "DirtyRegionHandler.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\DirtyRegionHandler.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Core\\DirtyRegionHandler.cs",
@@ -132,7 +132,8 @@
               "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Core\\DirtyRegionHandler.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAqwBUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-14T14:32:26.19Z"
+              "WhenOpened": "2026-07-14T14:32:26.19Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -142,14 +143,14 @@
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Client\\Client.cs",
               "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Client\\Client.cs",
               "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Client\\Client.cs",
-              "ViewState": "AgIAABwCAAAAAAAAAAAuwDMCAAAmAAAAAAAAAA==",
+              "ViewState": "AgIAAHsBAAAAAAAAAAAqwHsBAABMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-16T07:05:10.884Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 1,
               "Title": "PacketFunctions.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\PacketFunctions.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\PacketFunctions.cs",
@@ -157,11 +158,12 @@
               "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\PacketFunctions.cs",
               "ViewState": "AgIAAOkAAAAAAAAAAAAAABgAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-26T11:27:29.352Z"
+              "WhenOpened": "2025-02-26T11:27:29.352Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "PetNetObject.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\PetNetObject.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\PetNetObject.cs",
@@ -173,7 +175,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "ServerFunctions.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerFunctions.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerFunctions.cs",
@@ -185,7 +187,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "PetObject.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\Pet\\PetObject.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\Pet\\PetObject.cs",
@@ -197,7 +199,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "PetClient.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\PetClient.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\PetClient.cs",
@@ -209,7 +211,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "ServerObjectBehaviour.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerObjectBehaviour.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerObjectBehaviour.cs",
@@ -221,7 +223,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "GameObject.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\GameObject.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\GameObject.cs",
@@ -233,7 +235,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "GameCore.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\GameCore.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Core\\GameCore.cs",
@@ -245,7 +247,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "MainForm.cs [Design]",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\MainForm.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\MainForm.cs",
@@ -256,7 +258,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "MainForm.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\MainForm.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\MainForm.cs",
@@ -268,7 +270,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "ClientFunctions.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Client\\ClientFunctions.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Client\\ClientFunctions.cs",
@@ -280,7 +282,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "Server.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\Server.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\Server.cs",
@@ -292,7 +294,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "NetObject.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\NetObject.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\NetObject.cs",
@@ -304,7 +306,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "Base.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Base.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Base.cs",
@@ -316,7 +318,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "MovableNetObject.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\MovableNetObject.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\MovableNetObject.cs",
@@ -328,7 +330,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "AuthoritativeObject.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\AuthoritativeObject.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\AuthoritativeObject.cs",
@@ -340,7 +342,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "GeneralFunctions.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\GeneralFunctions.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\GeneralFunctions.cs",
@@ -352,7 +354,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "ClientSideObject.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\ClientSideObject.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\ClientSideObject.cs",

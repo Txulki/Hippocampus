@@ -324,13 +324,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     Vector2 oldPosition = new Vector2(pet.oldPos.Item1, pet.oldPos.Item2);
                     Vector2 newPosition = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
                     pet.currentAuthoritativePos = (pet.GetPosition().Item1, pet.GetPosition().Item2);
-
-                    DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
-
-                    //Animation
-                    string serverAnim = packet.messageParts[3];
-                    pet.SetAnim(serverAnim);
-
                     pet.StopInterpolation();
                 }
                 //Another client is dragging the pet.
@@ -366,15 +359,12 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
                                                diff.TotalSeconds);
                     //}
-                    //Animation
-                    string serverAnim = packet.messageParts[3];
-                    pet.SetAnim(serverAnim);
                 }
                 //If it is not being dragged
                 else if (pet.LastDrag == DragType.None)
                 {
                     //Set the current movement authoritative referents
-                    pet.oldPos = pet.currentAuthoritativePos;
+                    pet.oldPos = pet.GetPosition();
                     pet.oldPosPack = pet.currentAuthoritativePack;
                     pet.currentAuthoritativePack = DateTime.Now;
                     pet.LastDrag = DragType.None;
@@ -406,9 +396,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
                                                diff.TotalSeconds);
                    // }
-                    //Animation
-                    string serverAnim = packet.messageParts[3];
-                    pet.SetAnim(serverAnim);
                 }
                 //If pet was dragged by self in the last frame.
                 else if (!draggedBySelf && pet.LastDrag == DragType.Self)
@@ -441,15 +428,15 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
                                                diff.TotalSeconds);
                     //}
-                    //Animation
-                    string serverAnim = packet.messageParts[3];
-                    pet.SetAnim(serverAnim);
-
                 }
                 else
                 {
                     pet.LastDrag = DragType.None;
                 }
+
+                //Animation follow server
+                string serverAnim = packet.messageParts[3];
+                pet.SetAnim(serverAnim);
             }
         }
 
