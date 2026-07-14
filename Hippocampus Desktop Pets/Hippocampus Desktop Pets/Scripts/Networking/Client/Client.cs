@@ -283,6 +283,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     if (packetPetController != -1)
                     {
                         pet.SetDragger(packetPetController);
+
+                        if(packetPetController == petClient.id && !ClientFunctions.draggingLocally)
+                        {
+                            ClientFunctions.StopDrag(pet);
+                        }
                     }
                     else if (pet.IsBeingDragged(out PetClient dragger) && (dragger.id != petClient.id)) //Null dragger case
                     {

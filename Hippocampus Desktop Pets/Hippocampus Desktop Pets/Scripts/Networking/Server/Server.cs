@@ -200,7 +200,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
                     if (loggedIn)
                     {
                         Petting(client, packet);
-                        Debug.WriteLine("Client petting pet");
                     }
                     break;
                 case PacketType.ACKNOWLEDGEMENT:
