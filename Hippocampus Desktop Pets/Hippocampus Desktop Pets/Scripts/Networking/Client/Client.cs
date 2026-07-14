@@ -267,7 +267,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     }
                 }
             }
-
+            
             if(pet != null)
             {
                 //Petting behaviour for pets:

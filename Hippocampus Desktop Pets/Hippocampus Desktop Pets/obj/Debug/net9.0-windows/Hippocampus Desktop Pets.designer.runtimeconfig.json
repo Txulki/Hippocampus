@@ -12,8 +12,8 @@
       }
     ],
     "additionalProbingPaths": [
-      "C:\\Users\\Shulky\\.dotnet\\store\\|arch|\\|tfm|",
-      "C:\\Users\\Shulky\\.nuget\\packages",
+      "C:\\Users\\shulky\\.dotnet\\store\\|arch|\\|tfm|",
+      "C:\\Users\\shulky\\.nuget\\packages",
       "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
     ],
     "configProperties": {

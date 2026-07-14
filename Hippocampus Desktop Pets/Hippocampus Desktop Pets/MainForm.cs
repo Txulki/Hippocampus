@@ -8,6 +8,8 @@ namespace Hippocampus_Desktop_Pets
 {
     public partial class MainForm : Form
     {
+        public static readonly object GameLock = new();
+        private readonly Font _petNameFont = new Font("Arial", 10, FontStyle.Bold);
         public MainForm()
         {
             InitializeComponent();
@@ -27,44 +29,44 @@ namespace Hippocampus_Desktop_Pets
             }
 
 
-            foreach (GameObject gameObject in GameCore.gameObjects)
+            lock(GameLock)
             {
-                try
+                foreach (GameObject gameObject in GameCore.gameObjects)
                 {
-                    if (gameObject.render)
+                    try
                     {
-                        Rectangle objRect = gameObject.GetRect();
-                        Rectangle drawRect = objRect;
-                        drawRect.Intersect(Screen.PrimaryScreen.WorkingArea);
-
-                        e.Graphics.DrawImageUnscaledAndClipped(gameObject.GetSprite(), drawRect);
-                       // e.Graphics.ResetClip();
-
-                        GameObjectType type = gameObject.GetGameObjectType();
-                        switch (type)
+                        if (gameObject.render)
                         {
+                            Rectangle objRect = gameObject.GetRect();
+                            Rectangle drawRect = objRect;
+                            drawRect.Intersect(Screen.PrimaryScreen.WorkingArea);
 
-                            case GameObjectType.Pet:
-                                using (Font font = new Font("Arial", 10, FontStyle.Bold))
-                                {
+                            e.Graphics.DrawImageUnscaledAndClipped(gameObject.GetSprite(), drawRect);
+                            // e.Graphics.ResetClip();
+
+                            GameObjectType type = gameObject.GetGameObjectType();
+                            switch (type)
+                            {
+
+                                case GameObjectType.Pet:
                                     string petName = ((PetObject)gameObject).GetName();
-                                    SizeF textSize = e.Graphics.MeasureString(petName, font);
+                                    SizeF textSize = e.Graphics.MeasureString(petName, _petNameFont);
 
                                     int textX = (objRect.X + (int)(objRect.Width / 2)) - ((int)textSize.Width / 2);
                                     int textY = objRect.Y + objRect.Height + 5;
-                                  
-                                    
+
+
                                     RectangleF bgRect = new RectangleF(textX - 4, textY - 2, textSize.Width + 8, textSize.Height + 4);
                                     e.Graphics.FillRectangle(Brushes.DarkSlateGray, bgRect);
-                                    e.Graphics.DrawString(petName, font, Brushes.White, textX, textY);
-                                }
-                                break;
+                                    e.Graphics.DrawString(petName, _petNameFont, Brushes.White, textX, textY);
+                                    break;
+                            }
                         }
                     }
-                }
-                catch (Exception exception)
-                {
-                    Debug.WriteLine(exception.Message);
+                    catch (Exception exception)
+                    {
+                        Debug.WriteLine(exception.Message);
+                    }
                 }
             }
         }

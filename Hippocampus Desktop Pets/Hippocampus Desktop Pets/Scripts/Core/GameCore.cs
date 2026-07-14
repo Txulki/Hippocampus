@@ -34,7 +34,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
 
         public static Random random = new Random();
 
-        public static async void MainLoop()
+        public static async Task MainLoop()
         {
             StartGame();
             
@@ -113,26 +113,32 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
         {
             foreach (GameObject gameObject in gameObjects)
             {
-                gameObject.FrameUpdate();
-                gameObject.MovementUpdate(deltaTime);
-
-                if (gameObject.render)
+                lock(MainForm.GameLock)
                 {
-                    Rectangle toInvalidate = gameObject.GetRect();
-                    toInvalidate.X = toInvalidate.X - 2;
-                    toInvalidate.Width = toInvalidate.Width + 2;
-                    DirtyRegionHandler.InvalidateRectangle(toInvalidate);
+                    gameObject.FrameUpdate();
+                    gameObject.MovementUpdate(deltaTime);
+
+                    if (gameObject.render)
+                    {
+                        Rectangle toInvalidate = gameObject.GetRect();
+                        toInvalidate.X = toInvalidate.X - 2;
+                        toInvalidate.Width = toInvalidate.Width + 2;
+                        DirtyRegionHandler.InvalidateRectangle(toInvalidate);
+                    }
                 }
             }
 
-            foreach (GameObject toRemove in toRemoveObjects)
+            lock(MainForm.GameLock)
             {
-                if (gameObjects.Contains(toRemove)) gameObjects.Remove(toRemove);
-            }
+                foreach (GameObject toRemove in toRemoveObjects)
+                {
+                    if (gameObjects.Contains(toRemove)) gameObjects.Remove(toRemove);
+                }
 
-            foreach(GameObject toAdd in toAddObjects)
-            {
-                if (toAdd != null && !gameObjects.Contains(toAdd)) gameObjects.Add(toAdd);
+                foreach (GameObject toAdd in toAddObjects)
+                {
+                    if (toAdd != null && !gameObjects.Contains(toAdd)) gameObjects.Add(toAdd);
+                }
             }
 
             toRemoveObjects.Clear();
