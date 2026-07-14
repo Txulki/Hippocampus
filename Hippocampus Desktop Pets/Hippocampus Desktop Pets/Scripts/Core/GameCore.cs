@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Schema;
@@ -18,8 +19,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
 {
     public static class GameCore
     {
-        public const int screenWidthBase = 1920;
-        public static float screenRatio = Screen.PrimaryScreen.Bounds.Width / screenWidthBase;
+
 
         public static MainForm? window;
 
@@ -27,18 +27,36 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
         public static List<GameObject> toRemoveObjects = new List<GameObject>();
         public static List<GameObject> toAddObjects = new List<GameObject>();
 
-        public static int floorY = 1080;
+        
 
         public static Server sv = null;
         public static Client self = null;
 
         public static Random random = new Random();
 
+        //Primary screen:
+        private static Size PrimaryScreenSize = Screen.PrimaryScreen.Bounds.Size;
+        //Taskbar height:
+        private static Size _taskbarSize = Size.Empty;
+        public static Size TaskbarSize { get { return _taskbarSize; } }
+
+        //Pet floor
+        public static int PetFloor = 1080;
+
+        //Screen size parameters:
+        public const int GAME_AREA_WIDTH = 1920; //Server-side screen size.
+        public static float screenRatio = Screen.PrimaryScreen.Bounds.Width / GAME_AREA_WIDTH;
+
         public static async Task MainLoop()
         {
             StartGame();
-            
 
+            //Screen size calculations.
+            RefreshTaskbarSize();
+            CalculatePetStand();
+
+
+           
             int targetFps = 60;
             TimeSpan frameDuration = TimeSpan.FromSeconds(1.0 / targetFps);
 
@@ -79,6 +97,28 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
                 if (remainingTime > TimeSpan.Zero)
                     await Task.Delay(remainingTime);
             }
+        }
+
+
+        //Taskbar size calculate
+        private static void RefreshTaskbarSize()
+        {
+            Rectangle screenBounds = Screen.PrimaryScreen.Bounds;
+            Rectangle workspaceBounds = Screen.PrimaryScreen.WorkingArea;
+
+            int taskbarHeight = screenBounds.Height - workspaceBounds.Height;
+            int taskbarWidth = screenBounds.Width - workspaceBounds.Width;
+            Size taskbarSize = new Size(taskbarWidth, taskbarHeight);
+            
+            _taskbarSize = taskbarSize;
+        }
+
+        //Calculate pet stand position
+        private static void CalculatePetStand()
+        {
+            int taskbarHeight = TaskbarSize.Height;
+            int screenSizeHeight = PrimaryScreenSize.Height;
+            PetFloor = screenSizeHeight - (taskbarHeight);
         }
         private static void FrameLogic(double deltaTime)
         {

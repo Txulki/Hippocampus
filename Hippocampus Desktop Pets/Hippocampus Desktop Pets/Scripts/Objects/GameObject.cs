@@ -100,7 +100,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
             rect = new Rectangle()
             {
                 X = x,
-                Y = GameCore.floorY - y - (int)(gameObjectData.Height * 4 * GameCore.screenRatio) + 2,
+                Y = GameCore.PetFloor - y - (int)(gameObjectData.Height * 4 * GameCore.screenRatio) + 2,
                 Width = (int)(gameObjectData.Width * GameCore.screenRatio * 4),
                 Height = (int)(gameObjectData.Height * GameCore.screenRatio * 4)
             };
@@ -165,7 +165,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         public void SetPositionTo(int x, int y)
         {
             this.rect.X = x;
-            this.rect.Y = GameCore.floorY - y - (int)(height * 4 * GameCore.screenRatio) + 2;
+            this.rect.Y = GameCore.PetFloor - y - (int)(height * 4 * GameCore.screenRatio) + 2;
             this.x = x;
             this.y = y;
         }

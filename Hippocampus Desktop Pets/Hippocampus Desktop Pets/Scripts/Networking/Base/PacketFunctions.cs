@@ -170,21 +170,28 @@ public static class PacketFunctions
     // PROCESS RECEIVED
     //
 
-    public static PacketData TurnReceivedIntoPacketData(string Message)
+    public static PacketData? TurnReceivedIntoPacketData(string Message)
     {
-        //Example: We receive 6;24;8792;0^7^0
-        string[] parts = SplitDotCommasInArray(Message);
-        //This splits the message into four parts:
-        // 6   24   8792   0^7^0
+        try
+        {
+            //Example: We receive 6;24;8792;0^7^0
+            string[] parts = SplitDotCommasInArray(Message);
+            //This splits the message into four parts:
+            // 6   24   8792   0^7^0
 
-        PacketData packet = new PacketData(); //Create a new PacketData struct instance
+            PacketData packet = new PacketData(); //Create a new PacketData struct instance
 
-        (packet.type, packet.category) = GetPacketTypeAndCategoryFromHeader(parts[0]); //We get the packet type and category from the header.
-        packet.millisecondsTimeTag = GetPacketTimeID(parts[1]); //Second part of the message is the time tag.
+            (packet.type, packet.category) = GetPacketTypeAndCategoryFromHeader(parts[0]); //We get the packet type and category from the header.
+            packet.millisecondsTimeTag = GetPacketTimeID(parts[1]); //Second part of the message is the time tag.
 
-        packet.messageParts = GetPacketSubcontent(parts); //The remaining parts are all "optional", specific to each type of packet, so we put them in a string[]
-
-        return packet; //We return the packet with all the needed info.
+            packet.messageParts = GetPacketSubcontent(parts); //The remaining parts are all "optional", specific to each type of packet, so we put them in a string[]
+            return packet; //We return the packet with all the needed info.
+        }
+        catch(Exception e)
+        {
+            Debug.WriteLine(e.ToString());
+            return null;
+        }
     }
 
     private static string[] SplitDotCommasInArray(string toSplit){

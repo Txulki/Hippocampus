@@ -103,11 +103,12 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
 
         private void ReadReceived(string Message)
         {
+            if (String.IsNullOrEmpty(Message)) return;
             //We receive the packet with format:
             //  PackageType  ;   TimeTag   ;  SpecificParts
             //      (int)    ;    (int)     ;   (string[])
 
-            PacketData packet = PacketFunctions.TurnReceivedIntoPacketData(Message); //Process packet parts
+            if (PacketFunctions.TurnReceivedIntoPacketData(Message) is not PacketData packet) return;
 
             //We got a PacketData struct with the following parameters:
             /* PACKET
