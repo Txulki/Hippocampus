@@ -76,8 +76,14 @@ namespace Hippocampus_Desktop_Pets
         /// </summary>
         public void InvalidateRegion()
         {
-            Invalidate(DirtyRegionHandler.toInvalidate);
-            DirtyRegionHandler.toInvalidate.MakeEmpty();
+            lock(GameLock)
+            {
+                Invalidate(DirtyRegionHandler.toInvalidate);
+
+                DirtyRegionHandler.invalidateSemaphore.WaitOne();
+                DirtyRegionHandler.toInvalidate.MakeEmpty();
+                DirtyRegionHandler.invalidateSemaphore.Release();
+            }
         }
 
         private void StartGameLoop()

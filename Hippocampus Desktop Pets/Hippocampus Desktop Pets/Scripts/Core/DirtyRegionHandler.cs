@@ -9,7 +9,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
     public static class DirtyRegionHandler
     {
         public static Region toInvalidate = new Region();
-        private static Semaphore invalidateSemaphore = new Semaphore(1, 1);
+        public static Semaphore invalidateSemaphore = new Semaphore(1, 1);
 
         public static void InvalidateRectangle(Rectangle rect)
         {

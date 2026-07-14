@@ -282,7 +282,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                 {
                     if (packetPetController != -1)
                     {
-                        pet.SetDragger(packetPetController);
+                        if(pet.IsBeingDragged(out PetClient dragger) && dragger.id != packetPetController) pet.SetDragger(packetPetController);
 
                         if(packetPetController == petClient.id && !ClientFunctions.draggingLocally)
                         {
@@ -293,7 +293,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     }
                     else if (pet.IsBeingDragged(out PetClient dragger) && (dragger.id != petClient.id)) //Null dragger case
                     {
-                        pet.SetDragger(null);
+                        if (dragger != null) pet.SetDragger(null);
                     }
                 }
 
@@ -337,7 +337,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     {
                         
                         TimeSpan diff = pet.currentAuthoritativePack - pet.oldPosPack;
-                        pet.StopInterpolation();
                         pet.StartInterpolation(new Vector2(pet.oldPos.Item1, pet.oldPos.Item2),
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
                                                diff.TotalSeconds);
