@@ -310,13 +310,38 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     pet.flipped = pet.oldFlippedState;
                 }
                 
-                //Dragged by another one and was not dragged before
-                if(!draggedBySelf && isDragged) 
+
+                //If the client is dragging the pet.
+                if(draggedBySelf)
+                {
+                    //Set the current movement authoritative referents.
+                    pet.oldPos = pet.GetPosition();
+                    pet.oldPosPack = pet.currentAuthoritativePack;
+                    pet.currentAuthoritativePack = DateTime.Now;
+
+                    pet.LastDrag = DragType.Self;
+
+                    Vector2 oldPosition = new Vector2(pet.oldPos.Item1, pet.oldPos.Item2);
+                    Vector2 newPosition = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
+                    pet.currentAuthoritativePos = (pet.GetPosition().Item1, pet.GetPosition().Item2);
+
+                    DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
+
+                    //Animation
+                    string serverAnim = packet.messageParts[3];
+                    pet.SetAnim(serverAnim);
+
+                    pet.StopInterpolation();
+                }
+                //Another client is dragging the pet.
+                else if (isDragged) 
                 {
                     //Set the current movement authoritative referents
                     pet.oldPos = pet.GetPosition();
                     pet.oldPosPack = pet.currentAuthoritativePack;
                     pet.currentAuthoritativePack = DateTime.Now;
+
+                    pet.LastDrag = DragType.Other;
 
                     DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
 
@@ -335,7 +360,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     }
                     else //Big difference, interpolate
                     {
-                        
+
                         TimeSpan diff = pet.currentAuthoritativePack - pet.oldPosPack;
                         pet.StartInterpolation(new Vector2(pet.oldPos.Item1, pet.oldPos.Item2),
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
@@ -345,14 +370,14 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     string serverAnim = packet.messageParts[3];
                     pet.SetAnim(serverAnim);
                 }
-                //Movement
-                else if (!draggedBySelf && !pet.wasDragged)
+                //If it is not being dragged
+                else if (pet.LastDrag == DragType.None)
                 {
                     //Set the current movement authoritative referents
                     pet.oldPos = pet.currentAuthoritativePos;
                     pet.oldPosPack = pet.currentAuthoritativePack;
                     pet.currentAuthoritativePack = DateTime.Now;
-                    pet.wasDragged = false;
+                    pet.LastDrag = DragType.None;
 
                     DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
                     pet.SetPositionTo(pet.oldPos.Item1, pet.oldPos.Item2);
@@ -376,6 +401,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     else //Big difference, interpolate
                     {
                         TimeSpan diff = pet.currentAuthoritativePack - pet.oldPosPack;
+                        Debug.WriteLine(diff);
                         pet.StartInterpolation(new Vector2(pet.oldPos.Item1, pet.oldPos.Item2),
                                                new Vector2(pet.currentAuthoritativePos.Item1, pet.currentAuthoritativePos.Item2),
                                                diff.TotalSeconds);
@@ -384,12 +410,13 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     string serverAnim = packet.messageParts[3];
                     pet.SetAnim(serverAnim);
                 }
-                else if(!draggedBySelf && pet.wasDragged)
+                //If pet was dragged by self in the last frame.
+                else if (!draggedBySelf && pet.LastDrag == DragType.Self)
                 {
                     pet.oldPos = pet.GetPosition();
                     pet.oldPosPack = pet.currentAuthoritativePack;
                     pet.currentAuthoritativePack = DateTime.Now;
-                    pet.wasDragged = false;
+                    pet.LastDrag = DragType.None;
 
                     Vector2 oldPosition = new Vector2(pet.oldPos.Item1, pet.oldPos.Item2);
                     Vector2 newPosition = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
@@ -419,29 +446,9 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     pet.SetAnim(serverAnim);
 
                 }
-                else if(draggedBySelf)
+                else
                 {
-                    //Set the current movement authoritative referents.
-                    pet.oldPos = pet.GetPosition();
-                    pet.oldPosPack = pet.currentAuthoritativePack;
-                    pet.currentAuthoritativePack = DateTime.Now;
-
-                    Vector2 oldPosition = new Vector2(pet.oldPos.Item1, pet.oldPos.Item2);
-                    Vector2 newPosition = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
-                    pet.currentAuthoritativePos = (pet.GetPosition().Item1, pet.GetPosition().Item2);
-
-                    DirtyRegionHandler.InvalidateRectangle(pet.GetValidInvalidateRect());
-
-                    //Animation
-                    string serverAnim = packet.messageParts[3];
-                    pet.SetAnim(serverAnim);
-
-                    pet.StopInterpolation();
-                }
-
-                if(!draggedBySelf && !isDragged)
-                {
-                    pet.wasDragged = false;
+                    pet.LastDrag = DragType.None;
                 }
             }
         }

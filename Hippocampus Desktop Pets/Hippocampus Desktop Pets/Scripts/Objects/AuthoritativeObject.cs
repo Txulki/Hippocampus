@@ -9,6 +9,12 @@ using System.Threading.Tasks;
 
 namespace Hippocampus_Desktop_Pets.Scripts.Objects
 {
+    public enum DragType
+    {
+        None = 0,
+        Self = 1,
+        Other = 2
+    }
     public class AuthoritativeObject : GameObject
     {
         public DateTime currentAuthoritativePack = DateTime.MinValue;
@@ -18,7 +24,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         public DateTime oldPosPack = DateTime.MinValue;
         public (int, int) oldPos = (0, 0);
         public bool oldFlippedState = false;
-        public bool wasDragged = false;
+        public DragType LastDrag = DragType.None;
 
         private Vector2 interpolateVelocity = Vector2.Zero;
         private bool interpolate = false;
