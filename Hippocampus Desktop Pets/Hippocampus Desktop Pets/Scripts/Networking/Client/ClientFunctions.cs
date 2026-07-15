@@ -237,9 +237,17 @@ public static class ClientFunctions
         PetObject draggedPet = null;
         if (IsClientDraggingPet(self, out draggedPet))
         {
-            (int x, int y) = pet.GetPosition();
-            PacketData packet = PacketFunctions.CreatePacket(PacketType.MOVEMENT_END_DRAG, ref user.tick, pet.GetOwnerId().ToString(), GeneralFunctions.getStringFromVector2(new Vector2(x, y)));
+            WorldCoord petWorldPos = pet.WorldPosition;
+            PacketData packet = PacketFunctions.CreatePacket(PacketType.MOVEMENT_END_DRAG, ref user.tick, pet.GetOwnerId().ToString(), petWorldPos.ToString());
             PacketFunctions.Send(packet, false);
         }
     }    
+
+    public static Point GetScreenScaledPoint(Point p)
+    {
+        float ratio = GameCore.screenRatio;
+        Point scaled = new Point((int)Math.Round(p.X * ratio), (int)Math.Round(p.Y * ratio));
+        return scaled;
+    }
+
 }

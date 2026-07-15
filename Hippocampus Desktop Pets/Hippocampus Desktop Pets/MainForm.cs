@@ -88,10 +88,7 @@ namespace Hippocampus_Desktop_Pets
 
         private void StartGameLoop()
         {
-            int screenHeight = Screen.PrimaryScreen.Bounds.Height - Screen.PrimaryScreen.WorkingArea.Height;
             GameCore.window = this;
-            GameCore.PetFloor = Screen.PrimaryScreen.Bounds.Height - screenHeight;
-            GameCore.screenRatio = Screen.PrimaryScreen.Bounds.Width / GameCore.GAME_AREA_WIDTH;
             Task.Run(() => GameCore.MainLoop());
         }
 

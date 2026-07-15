@@ -1,4 +1,5 @@
 ﻿using Hippocampus_Desktop_Pets.Scripts.Core;
+using Hippocampus_Desktop_Pets.Scripts.Networking.Base;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,7 +38,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 settings.OffsetBoundsY.Min,
                 settings.OffsetBoundsY.Max + 1);
 
-            SetPositionTo(x, y);
+            LocalPosition = new LocalCoord(x, y);
 
             float angleDegrees = settings.AngleBounds.Min +
                 (float)GameCore.random.NextDouble() *

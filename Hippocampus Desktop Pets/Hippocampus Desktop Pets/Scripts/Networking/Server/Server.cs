@@ -153,12 +153,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
                     if (!loggedIn)
                     {
                         Narrator.Log("Server: confirming user's login request");
-                        Debug.WriteLine("CONFIRMING LOGIN");
-                        /*Node clObject = ResourceLoader.Load<PackedScene>("res://Scenes/playerServerMock.tscn").Instantiate();
-                        GetTree().Root.AddChild(clObject);*/
-
-                        /*Node dummy = ResourceLoader.Load<PackedScene>("res://Scenes/dummy.tscn").Instantiate();
-                        GetTree().Root.AddChild(dummy);*/
 
                         string petName = packet.messageParts[0];
                         Narrator.Log("server received pet with name: " + petName);
@@ -181,13 +175,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
                     if (loggedIn)
                     {
                         StartDrag(client, packet);
-                        Debug.WriteLine("Client attempting drag");
                     } break;
                 case PacketType.MOVEMENT_END_DRAG:
                     if (loggedIn)
                     {
                         StopDrag(client, packet);
-                        Debug.WriteLine("Client stoping drag");
                     }
                     break;
                 case PacketType.MOVEMENT_DRAG:
@@ -218,7 +210,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
         private void StartDrag(ServerClient client, PacketData packet)
         {
             int dragId = int.Parse(packet.messageParts[0]);
-            Debug.WriteLine($"StartDrag: {client.id} -> pet {dragId}");
             ServerClient foundClient = null;
             ServerFunctions.GetClientFromID(dragId, out foundClient);
 
@@ -237,13 +228,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
         private void StopDrag(ServerClient client, PacketData packet)
         {
             int dragId = int.Parse(packet.messageParts[0]);
-            Debug.WriteLine($"StopDrag: {client.id}");
             ServerClient foundClient = null;
             ServerFunctions.GetClientFromID(dragId, out foundClient);
 
             //New drag position:
             Vector2 dragPos = GeneralFunctions.getVector2FromString(packet.messageParts[1]);
-            Debug.WriteLine("Drag of pet with id: " + dragId + " with pos: " + dragPos.ToString());
 
             PetNetObject pet = foundClient.pet;
             

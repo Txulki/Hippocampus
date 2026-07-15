@@ -1,4 +1,5 @@
 ﻿using Hippocampus_Desktop_Pets.Scripts.Core;
+using Hippocampus_Desktop_Pets.Scripts.Networking.Base;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -43,10 +44,25 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         private Point center = new Point(0, 0);
         public Point Center => center;
 
-        public (int, int) GetPosition()
+        public LocalCoord LocalPosition
         {
-            return (x, y);
+            get { return new LocalCoord(x, y); }
+            set {
+                x = value.X;
+                y = value.Y;
+                this.rect.X = value.X;
+                this.rect.Y = GameCore.PetFloor - value.Y - (int)(height * 4 * GameCore.screenRatio) + 2;
+            } 
         }
+        public WorldCoord WorldPosition
+        {
+            get { return new LocalCoord(x, y).ToWorld(); }
+            set {
+                LocalCoord local = value.ToLocal();
+                LocalPosition = local;
+            }
+        }
+
 
         public int currentFrame = 0;
         public string currentAnimation = "";
@@ -155,20 +171,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
             sprite = currentAnim[0];
         }
 
-
-
         public virtual void SpecialRender()
         {
 
         }
 
-        public void SetPositionTo(int x, int y)
-        {
-            this.rect.X = x;
-            this.rect.Y = GameCore.PetFloor - y - (int)(height * 4 * GameCore.screenRatio) + 2;
-            this.x = x;
-            this.y = y;
-        }
 
         public virtual void FrameUpdate()
         {
@@ -221,7 +228,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
             if (TempMovementX >= 1 || TempMovementX <= -1)
             {
                 int change = (int)TempMovementX;
-                SetPositionTo(x + change, y);
+                LocalPosition += new LocalCoord(change, 0);
                 TempMovementX -= change;
             }
         }
@@ -231,7 +238,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
             if (TempMovementY >= 1 || TempMovementY <= -1)
             {
                 int change = (int)TempMovementY / 1;
-                SetPositionTo(x, y + change);
+                LocalPosition += new LocalCoord(0, change);
                 TempMovementY -= change;
             }
         }

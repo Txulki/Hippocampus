@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "ied4gTEC6To=",
+  "dgSpecHash": "I1GpzyGgwGE=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Shulky\\Documents\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj",
+  "projectFilePath": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\SecondClient.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Shulky\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512"
+    "C:\\Users\\shulky\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512"
   ],
   "logs": []
 }
