@@ -52,8 +52,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
         public WorldCoord ToWorld()
         {
             return new WorldCoord(
-                (int)MathF.Round(X * GameCore.screenRatio),
-                (int)MathF.Round(Y * GameCore.screenRatio));
+                (int)MathF.Round(X * GameCore.ScreenRatio),
+                (int)MathF.Round(Y * GameCore.ScreenRatio));
         }
 
         //Point converters to local coord
@@ -139,8 +139,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
         public LocalCoord ToLocal()
         {
             return new LocalCoord(
-                (int)MathF.Round(X / GameCore.screenRatio),
-                (int)MathF.Round(Y / GameCore.screenRatio));
+                (int)MathF.Round(X / GameCore.ScreenRatio),
+                (int)MathF.Round(Y / GameCore.ScreenRatio));
         }
 
         //Point converters to world coord

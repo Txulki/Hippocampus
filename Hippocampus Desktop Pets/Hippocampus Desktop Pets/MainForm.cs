@@ -39,7 +39,7 @@ namespace Hippocampus_Desktop_Pets
                         {
                             Rectangle objRect = gameObject.GetRect();
                             Rectangle drawRect = objRect;
-                            drawRect.Intersect(Screen.PrimaryScreen.WorkingArea);
+                            drawRect.Intersect(Screen.PrimaryScreen.Bounds);
 
                             e.Graphics.DrawImageUnscaledAndClipped(gameObject.GetSprite(), drawRect);
                             // e.Graphics.ResetClip();

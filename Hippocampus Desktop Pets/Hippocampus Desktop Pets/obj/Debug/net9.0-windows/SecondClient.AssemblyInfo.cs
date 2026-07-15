@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SecondClient")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+06a846ed00031e7c4c3374c629c3cf7a744793db")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+320fdf414ba4a29bdec4f01019aa9b9d081b1042")]
 [assembly: System.Reflection.AssemblyProductAttribute("SecondClient")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SecondClient")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

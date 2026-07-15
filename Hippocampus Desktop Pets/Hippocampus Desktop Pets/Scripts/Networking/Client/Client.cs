@@ -461,7 +461,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                 // [1] position to drag it to in pixels 
 
                 Rectangle petRect = draggedPet.GetRect();
-                Point dragPosition = new Point(p.X - (petRect.Width / 2), Screen.PrimaryScreen.Bounds.Height - (p.Y + draggedPet.GetRect().Height / 2));
+                Point dragPosition = new Point(p.X - (petRect.Width / 2), Screen.PrimaryScreen.Bounds.Height - (p.Y + petRect.Height / 2));
 
                 DirtyRegionHandler.InvalidateRectangle(draggedPet.GetValidInvalidateRect());
                 draggedPet.LocalPosition = LocalCoord.FromLocalPoint(dragPosition);

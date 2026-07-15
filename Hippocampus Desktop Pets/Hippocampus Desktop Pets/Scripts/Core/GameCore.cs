@@ -52,6 +52,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             {
                 int taskbarHeight = TaskbarSize.Height;
                 int screenSizeHeight = PrimaryScreenSize.Height;
+                Debug.WriteLine("PetFloor: " + (screenSizeHeight - taskbarHeight));
                 return(screenSizeHeight - (taskbarHeight));
             }
         }
@@ -59,10 +60,12 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
         //Screen size parameters:
         public const int GAME_WORLD_WIDTH = 1920; //Server-side screen size.
         public const int GAME_WORLD_HEIGHT = 1080;
-        public static float screenRatio = Screen.PrimaryScreen.Bounds.Width / GAME_WORLD_WIDTH;
+
+        public static float ScreenRatio = 1;
 
         public static async Task MainLoop()
         {
+            ScreenRatio = (float)PrimaryScreenSize.Height / (float)GAME_WORLD_WIDTH;
             StartGame();
            
             int targetFps = 60;

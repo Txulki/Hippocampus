@@ -37,12 +37,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         //Position:
         private int _x;
         private int _y;
-        private int x { get { return _x; } set { _x = value; center.X = (value + (int)(rect.Width / 2)); } }
-        private int y { get { return _y; } set { _y = value; center.Y = (value + (int)(rect.Height / 2)); } }
+        private int x { get { return _x; } set { _x = value; Center.X = (value + (int)Math.Round((double)rect.Width / 2f)); } }
+        private int y { get { return _y; } set { _y = value; Center.Y = (value + (int)Math.Round((double)rect.Height / 2f)); } }
 
         //Rect center
-        private Point center = new Point(0, 0);
-        public Point Center => center;
+        public LocalCoord Center = new LocalCoord(0, 0);
 
         public LocalCoord LocalPosition
         {
@@ -51,7 +50,12 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 x = value.X;
                 y = value.Y;
                 this.rect.X = value.X;
-                this.rect.Y = GameCore.PetFloor - value.Y - (int)(height * 4 * GameCore.screenRatio) + 2;
+
+                int petBottomY = Screen.PrimaryScreen.Bounds.Height - (Screen.PrimaryScreen.Bounds.Height - GameCore.PetFloor) - value.Y;
+                int petTopY = petBottomY - (int)MathF.Round(height * 4); //Screen ratio to be used.
+                this.rect.Y = petTopY;
+
+                Debug.WriteLine("RectY; " + this.rect.Y);
             } 
         }
         public WorldCoord WorldPosition
@@ -62,7 +66,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 LocalPosition = local;
             }
         }
-
 
         public int currentFrame = 0;
         public string currentAnimation = "";
@@ -101,74 +104,86 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
 
         public GameObject(string objectJson, int x, int y)
         {
-            if (!objectDataCache.TryGetValue(objectJson, out GameObjectData gameObjectData))
+            Debug.WriteLine("GameObject creation started");
+            try
             {
-                string fileContent = File.ReadAllText($"Objects/{objectJson}.json");
-                gameObjectData = JsonConvert.DeserializeObject<GameObjectData>(fileContent);
-
-                objectDataCache[objectJson] = gameObjectData;
-            }
-
-            height = gameObjectData.Height;
-
-            animated = gameObjectData.Animated;
-
-            rect = new Rectangle()
-            {
-                X = x,
-                Y = GameCore.PetFloor - y - (int)(gameObjectData.Height * 4 * GameCore.screenRatio) + 2,
-                Width = (int)(gameObjectData.Width * GameCore.screenRatio * 4),
-                Height = (int)(gameObjectData.Height * GameCore.screenRatio * 4)
-            };
-
-            animations = new Dictionary<string, List<Image>>();
-            animationsFlipped = new Dictionary<string, List<Image>>();
-
-            foreach (var animation in gameObjectData.Animations)
-            {
-                List<Image> animationFrames = new List<Image>();
-                List<Image> flippedFrames = new List<Image>();
-
-                foreach (var framePath in animation.Value)
+                if (!objectDataCache.TryGetValue(objectJson, out GameObjectData gameObjectData))
                 {
-                    if (!imageCache.TryGetValue(framePath, out Image scaled))
-                    {
-                        using Image original = Image.FromFile($"Assets/{framePath}.png");
+                    string fileContent = File.ReadAllText($"Objects/{objectJson}.json");
+                    gameObjectData = JsonConvert.DeserializeObject<GameObjectData>(fileContent);
 
-                        scaled = ResizeImage(
-                            original,
-                            (int)(original.Width * GameCore.screenRatio * 4),
-                            (int)(original.Height * GameCore.screenRatio * 4));
-
-                        imageCache[framePath] = scaled;
-
-                        Bitmap flipped = new Bitmap(scaled);
-                        flipped.RotateFlip(RotateFlipType.RotateNoneFlipX);
-                        flippedImageCache[framePath] = flipped;
-                    }
-
-                    animationFrames.Add(imageCache[framePath]);
-                    flippedFrames.Add(flippedImageCache[framePath]);
+                    objectDataCache[objectJson] = gameObjectData;
                 }
 
-                animations.Add(animation.Key, animationFrames);
-                animationsFlipped.Add(animation.Key, flippedFrames);
-            }
+                height = gameObjectData.Height;
 
-            animationSpeeds = new Dictionary<string, int>();
-            foreach (string anim in gameObjectData.Animations.Keys)
+                animated = gameObjectData.Animated;
+
+                rect = new Rectangle()
+                {
+                    X = 0,
+                    Y = 50,
+                    Width = (int)(gameObjectData.Width * 4), //Screen ratio to be used?
+                    Height = (int)(gameObjectData.Height * 4) //Screen ratio to be used?
+                };
+                LocalPosition = new LocalCoord(x, y);
+
+                animations = new Dictionary<string, List<Image>>();
+                animationsFlipped = new Dictionary<string, List<Image>>();
+
+                foreach (var animation in gameObjectData.Animations)
+                {
+                    List<Image> animationFrames = new List<Image>();
+                    List<Image> flippedFrames = new List<Image>();
+
+                    foreach (var framePath in animation.Value)
+                    {
+                        if (!imageCache.TryGetValue(framePath, out Image scaled))
+                        {
+                            using Image original = Image.FromFile($"Assets/{framePath}.png");
+
+                            scaled = ResizeImage(
+                                original,
+                                (int)(original.Width * (int)Math.Round(GameCore.ScreenRatio * 4)),
+                                (int)(original.Height * (int)Math.Round(GameCore.ScreenRatio * 4)));
+
+                            imageCache[framePath] = scaled;
+
+                            Bitmap flipped = new Bitmap(scaled);
+                            flipped.RotateFlip(RotateFlipType.RotateNoneFlipX);
+                            flippedImageCache[framePath] = flipped;
+                        }
+
+                        animationFrames.Add(imageCache[framePath]);
+                        flippedFrames.Add(flippedImageCache[framePath]);
+                    }
+
+                    animations.Add(animation.Key, animationFrames);
+                    animationsFlipped.Add(animation.Key, flippedFrames);
+                }
+
+                animationSpeeds = new Dictionary<string, int>();
+                foreach (string anim in gameObjectData.Animations.Keys)
+                {
+                    int speed = 0;
+                    gameObjectData.AnimationSpeeds.TryGetValue(anim, out speed);
+                    animationSpeeds.Add(anim, speed);
+                }
+
+                currentAnimation = animations.Keys.First();  // Default to the first animation
+                currentFrame = 0;
+
+                List<Image> currentAnim;
+                animations.TryGetValue(currentAnimation, out currentAnim);
+                sprite = currentAnim[0];
+                Debug.WriteLine("GameObject creation finished");
+            }
+            catch (Exception e)
             {
-                int speed = 0;
-                gameObjectData.AnimationSpeeds.TryGetValue(anim, out speed);
-                animationSpeeds.Add(anim, speed);
+                Debug.WriteLine(e.ToString());
+                Debug.WriteLine(height);
+                Debug.WriteLine(rect);
             }
-
-            currentAnimation = animations.Keys.First();  // Default to the first animation
-            currentFrame = 0;
-
-            List<Image> currentAnim;
-            animations.TryGetValue(currentAnimation, out currentAnim);
-            sprite = currentAnim[0];
         }
 
         public virtual void SpecialRender()

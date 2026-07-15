@@ -245,7 +245,7 @@ public static class ClientFunctions
 
     public static Point GetScreenScaledPoint(Point p)
     {
-        float ratio = GameCore.screenRatio;
+        float ratio = GameCore.ScreenRatio;
         Point scaled = new Point((int)Math.Round(p.X * ratio), (int)Math.Round(p.Y * ratio));
         return scaled;
     }
