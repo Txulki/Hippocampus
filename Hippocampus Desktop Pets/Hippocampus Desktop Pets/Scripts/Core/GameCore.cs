@@ -321,8 +321,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             //The lobby owner is the host.
             CSteamID host = SteamMatchmaking.GetLobbyOwner(lobbyId);
 
-
-
             string petnameInput = Interaction.InputBox(
                     "Enter pet name:",
                     "Spawn Pet",

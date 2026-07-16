@@ -46,9 +46,9 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
             }
         }
 
-        public override void Send(string message, TEndPoint endpoint)
+        public override void Send(string message, TEndPoint? endpoint = null)
         {
-            SteamEndPoint steamEndPoint = (SteamEndPoint)endpoint;
+            SteamEndPoint steamEndPoint = (SteamEndPoint)serverEndpoint;
 
             byte[] data = Encoding.UTF8.GetBytes(message);
             GCHandle handle = GCHandle.Alloc(data, GCHandleType.Pinned);

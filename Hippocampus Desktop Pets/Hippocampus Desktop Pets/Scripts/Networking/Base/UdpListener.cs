@@ -21,5 +21,8 @@ public class UdpListener : UdpBase
         Client = new UdpClient(_listenOn);
     }
 
-
+    public override void Send(string message, TEndPoint? endpoint = null)
+    {
+        throw new NotImplementedException();
+    }
 }

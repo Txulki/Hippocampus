@@ -13,6 +13,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
         public List<PacketData> packetsAwaitingAcknowledgement = new List<PacketData>();
         public PacketData[] mainTypesTimesLog = GeneralFunctions.InitializePacketArrayPerType();
 
+        public TEndPoint serverEndpoint;
+
 
         public int tick = 0;
         public bool isServer = false;
@@ -21,11 +23,10 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
         //Client only
         public List<PetClient> clientsInServer = new List<PetClient>();
 
-        //Server only 
         public List<ServerClient> connectedUsers = new List<ServerClient>();
         public double acknowledgementResendTimer;
 
         public abstract Task<Received?> Receive();
-        public abstract void Send(string message, TEndPoint endpoint);
+        public abstract void Send(string message, TEndPoint? endpoint = null);
     }
 }

@@ -88,7 +88,10 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
         {
             Debug.WriteLine("Attempting to connect client to server");
 
-            user = new TSteamUser();
+            user = new TSteamUser(new SteamEndPoint(host));
+            
+            PacketFunctions.udpBase = user;
+
 
             ClientFunctions.user = user;
             ClientFunctions.self = this.petClient;

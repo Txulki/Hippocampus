@@ -32,7 +32,9 @@ public class UdpUser : UdpBase
     public void Send(string message)
     {
         var datagram = Encoding.ASCII.GetBytes(message);
-        Client.Send(datagram, datagram.Length);
+
+        if (isServer) Client.Send(datagram, datagram.Length, ((NormalEndPoint)serverEndpoint).ipEndPoint);
+        else Client.Send(datagram, datagram.Length);
     }
 }
 

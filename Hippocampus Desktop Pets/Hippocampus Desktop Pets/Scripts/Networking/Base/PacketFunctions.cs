@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 public static class PacketFunctions
 {
-    public static UdpBase udpBase;
+    public static Connection udpBase;
 
     private static PacketType[] multipleUserDependentAcknowledgedTypes = { PacketType.USER_SERVER_SENT_DATA, PacketType.MOVEMENT_SEND_AUTHORITY_POSITION, PacketType.USER_LOGIN_REQUEST, PacketType.PETTING };
     private static PacketType[] singleUserDependent = { PacketType.USER_LOGIN_SERVER_RESPONSE, PacketType.REFUSE_CONNECTION, PacketType.MOVEMENT_END_DRAG, PacketType.ACKNOWLEDGEMENT  };

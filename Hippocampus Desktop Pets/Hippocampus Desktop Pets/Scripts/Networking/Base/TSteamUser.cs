@@ -8,6 +8,9 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
 {
     public class TSteamUser : SteamBase
     {
-
+        public TSteamUser(SteamEndPoint endpoint)
+        {
+            serverEndpoint = endpoint;
+        }
     }
 }

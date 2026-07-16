@@ -75,7 +75,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
 
         }
 
-		public override void Send(string message, TEndPoint endpoint)
+		public override void Send(string message, TEndPoint? endpoint = null)
 		{
 			var datagram = Encoding.ASCII.GetBytes(message);
 

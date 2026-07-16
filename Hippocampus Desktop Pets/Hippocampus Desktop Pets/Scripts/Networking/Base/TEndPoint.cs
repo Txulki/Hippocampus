@@ -51,4 +51,12 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
             return steamID.GetHashCode();
         }
     }
+
+    public class EmptyEndPoint : TEndPoint
+    {
+        public static EmptyEndPoint Empty()
+        {
+            return new EmptyEndPoint();
+        }
+    }
 }
