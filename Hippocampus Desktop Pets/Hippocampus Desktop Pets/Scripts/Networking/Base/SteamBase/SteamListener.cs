@@ -59,7 +59,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
         const int k_nSteamNetworkingSend_Unreliable = 0;
         public override async Task<Received?> Receive()
         {
-            const int MaxMessages = 32;
+            const int MaxMessages = 1;
             nint[] messagePtrs = new nint[MaxMessages];
 
             while (true)
