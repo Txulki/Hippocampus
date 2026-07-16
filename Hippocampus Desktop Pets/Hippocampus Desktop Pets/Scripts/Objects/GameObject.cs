@@ -42,7 +42,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
 
         //Rect center
         public LocalCoord Center = new LocalCoord(0, 0);
-
+        
+        public int PetSizeModifier { get { return (int)Math.Round(GameCore.ObjectScaleModifier * 4); } }
         public LocalCoord LocalPosition
         {
             get { return new LocalCoord(x, y); }
@@ -52,10 +53,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 this.rect.X = value.X;
 
                 int petBottomY = Screen.PrimaryScreen.Bounds.Height - (Screen.PrimaryScreen.Bounds.Height - GameCore.PetFloor) - value.Y;
-                int petTopY = petBottomY - (int)MathF.Round(height * 4); //Screen ratio to be used.
+                int petTopY = petBottomY - height * PetSizeModifier; //Screen ratio to be used.
                 this.rect.Y = petTopY;
-
-                Debug.WriteLine("RectY; " + this.rect.Y);
             } 
         }
         public WorldCoord WorldPosition
@@ -123,8 +122,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
                 {
                     X = 0,
                     Y = 50,
-                    Width = (int)(gameObjectData.Width * 4), //Screen ratio to be used?
-                    Height = (int)(gameObjectData.Height * 4) //Screen ratio to be used?
+                    Width = (int)(gameObjectData.Width * PetSizeModifier), //Screen ratio to be used?
+                    Height = (int)(gameObjectData.Height * PetSizeModifier) //Screen ratio to be used?
                 };
                 LocalPosition = new LocalCoord(x, y);
 
@@ -144,8 +143,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
 
                             scaled = ResizeImage(
                                 original,
-                                (int)(original.Width * (int)Math.Round(GameCore.ScreenRatio * 4)),
-                                (int)(original.Height * (int)Math.Round(GameCore.ScreenRatio * 4)));
+                                (int)(original.Width * PetSizeModifier),
+                                (int)(original.Height * PetSizeModifier));
 
                             imageCache[framePath] = scaled;
 

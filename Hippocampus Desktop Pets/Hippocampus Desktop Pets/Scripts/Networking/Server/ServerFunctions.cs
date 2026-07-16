@@ -56,8 +56,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
                 client.id = GenerateNewClientID();
                 client.pet = clObject;
                 server.connectedUsers.Add(client);
-               /* serverPlayer.dummy = dummy;
-                serverPlayer.dummyBody = dummy.GetChild<StaticBody3D>(0);*/
             }
         }
 

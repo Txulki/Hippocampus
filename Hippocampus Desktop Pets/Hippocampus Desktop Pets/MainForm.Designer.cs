@@ -35,7 +35,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
-            ClientSize = new Size(1904, 1041);
+            ClientSize = new Size(1920, 1080);
             DoubleBuffered = true;
             FormBorderStyle = FormBorderStyle.None;
             MinimizeBox = false;

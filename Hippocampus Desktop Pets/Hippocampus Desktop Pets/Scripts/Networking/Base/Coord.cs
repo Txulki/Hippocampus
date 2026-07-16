@@ -18,7 +18,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
         {
             this.X = x;
             this.Y = y;
-            Debug.WriteLine("x: " + x + " y: " + y);
         }
 
         //Convert to string, Server probably wants world positions though!
@@ -52,8 +51,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
         public WorldCoord ToWorld()
         {
             return new WorldCoord(
-                (int)MathF.Round((X - GameCore.GameWorldWidthOffset) * GameCore.ScreenRatio) ,
-                (int)MathF.Round(Y * GameCore.ScreenRatio));
+                (int)MathF.Round((X - GameCore.GameWorldWidthOffset) / GameCore.ScreenRatio) ,
+                (int)MathF.Round(Y / GameCore.ScreenRatio));
         }
 
         //Point converters to local coord
@@ -139,8 +138,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
         public LocalCoord ToLocal()
         {
             return new LocalCoord(
-                (int)MathF.Round(X / GameCore.ScreenRatio),
-                (int)MathF.Round(Y / GameCore.ScreenRatio));
+                (int)MathF.Round((X * GameCore.ScreenRatio) + GameCore.GameWorldWidthOffset),
+                (int)MathF.Round(Y * GameCore.ScreenRatio));
         }
 
         //Point converters to world coord

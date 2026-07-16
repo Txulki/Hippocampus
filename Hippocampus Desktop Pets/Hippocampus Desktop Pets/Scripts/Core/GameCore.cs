@@ -12,6 +12,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using System.Xml.Schema;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
@@ -52,25 +53,52 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             {
                 int taskbarHeight = TaskbarSize.Height;
                 int screenSizeHeight = PrimaryScreenSize.Height;
-                Debug.WriteLine("PetFloor: " + (screenSizeHeight - taskbarHeight));
                 return(screenSizeHeight - (taskbarHeight));
             }
         }
 
         //Screen size parameters:
-        public const int GAME_WORLD_WIDTH = 1080; //Server-side screen size.
-        public const int GAME_WORLD_HEIGHT = 720;
+        public const int GAME_WORLD_WIDTH = 3000; //Server-side screen size.
+        public const int GAME_WORLD_HEIGHT = 3000;
+        public const float GAME_ASPECT_RATIO = (float)GAME_WORLD_WIDTH / GAME_WORLD_HEIGHT;
+        public static float ObjectScaleModifier;
+        private static float ScreenAspectRatio { get { return (float)PrimaryScreenSize.Width / PrimaryScreenSize.Height; } }
 
         private static int _worldWidthDifference = 0;
+        private static int _worldHeightDifference = 0;
         public static int GameWorldWidthOffset { get { return _worldWidthDifference; } set { if (value >= 0) _worldWidthDifference = value; } }
+        public static int GameWorldHeightOffset { get { return _worldHeightDifference; } set { if (value >= 0) _worldHeightDifference = value; } }
 
         public static float ScreenRatio = 1;
 
         public static async Task MainLoop()
         {
-            ScreenRatio = (float)PrimaryScreenSize.Height / (float)GAME_WORLD_HEIGHT;
-            GameWorldWidthOffset = (GAME_WORLD_WIDTH - (int)Math.Round(PrimaryScreenSize.Width * ScreenRatio)) / 2;
-            StartGame();
+            //Object scale modifier
+            float differenceWithStandardX = PrimaryScreenSize.Width / 1920f;
+            float differenceWithStandardY = PrimaryScreenSize.Height / 1080f;
+
+            ObjectScaleModifier = Math.Min(differenceWithStandardX, differenceWithStandardY);
+
+            //Offsets and black bars
+            if (ScreenAspectRatio > GAME_ASPECT_RATIO + 0.05f) //The screen is wider in proportion than the game.
+            {
+                GameWorldWidthOffset = (int)Math.Round((float)PrimaryScreenSize.Width - (float)(PrimaryScreenSize.Height / GAME_ASPECT_RATIO)) / 2;
+                ScreenRatio = (float)PrimaryScreenSize.Height / (float)GAME_WORLD_HEIGHT;
+                GameWorldHeightOffset = 0;
+            }
+            else if(ScreenAspectRatio < GAME_ASPECT_RATIO - 0.05f) //The screen is shorter in proportion than the game.
+            {
+                GameWorldWidthOffset = 0;
+                GameWorldHeightOffset = (int)Math.Round((float)PrimaryScreenSize.Height - (float)(PrimaryScreenSize.Width / GAME_ASPECT_RATIO));
+                ScreenRatio = (float)PrimaryScreenSize.Width / (float)GAME_WORLD_WIDTH;
+            }
+            else
+            {
+                ScreenRatio = (float)PrimaryScreenSize.Height / (float)GAME_WORLD_HEIGHT;
+            }
+
+                // GameWorldWidthOffset = (GAME_WORLD_WIDTH - (int)Math.Round(PrimaryScreenSize.Width * ScreenRatio)) / 2;
+                StartGame();
            
             int targetFps = 60;
             TimeSpan frameDuration = TimeSpan.FromSeconds(1.0 / targetFps);
