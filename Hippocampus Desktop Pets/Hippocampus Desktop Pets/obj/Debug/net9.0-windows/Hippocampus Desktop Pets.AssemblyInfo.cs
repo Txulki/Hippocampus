@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Hippocampus Desktop Pets")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+064f8715d6f59b0b50b60bac87a3812e8d62237a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+22c962e7934c7f8e4a907734dd554ee8b42f8deb")]
 [assembly: System.Reflection.AssemblyProductAttribute("Hippocampus Desktop Pets")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Hippocampus Desktop Pets")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -18,7 +18,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
 {
     public static class ServerFunctions
     {
-        public static Connection server;
+        public static ServerConnection server;
 
 
         public static int GenerateNewClientID()

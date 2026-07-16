@@ -3,15 +3,19 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Net;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
 {
-    public class SteamBase : Connection
+    public class TSteamUser : ClientConnection
     {
+        public TSteamUser(SteamEndPoint endpoint)
+        {
+            serverEndpoint = endpoint;
+        }
+
         const int k_nSteamNetworkingSend_Unreliable = 0;
         public override async Task<Received?> Receive()
         {
@@ -46,7 +50,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
             }
         }
 
-        public override void Send(string message, TEndPoint? endpoint = null)
+        public override void Send(string message)
         {
             SteamEndPoint steamEndPoint = (SteamEndPoint)serverEndpoint;
 
@@ -75,27 +79,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
             finally
             {
                 handle.Free();
-            }
-        }
-    }
-
-    public class SteamworksHelper()
-    {
-        public static void InitSteamworks(out bool success)
-        {
-            try
-            {
-                if (!SteamAPI.Init())
-                {
-                    Debug.WriteLine("Failed to initialize Steam.");
-                    success = false;
-                }
-                else success = true;
-            }
-            catch(Exception e)
-            {
-                Debug.WriteLine("Steam Init error: " + e.ToString());
-                success = false;
             }
         }
     }

@@ -12,13 +12,12 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using static Hippocampus_Desktop_Pets.Scripts.Core.GameCore;
-using Connection = Hippocampus_Desktop_Pets.Scripts.Networking.Base.Connection;
 
 namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
 {
     public class Server 
     {
-        Connection sv;
+        ServerConnection sv;
 
         bool running = false;
         int tick = 0;

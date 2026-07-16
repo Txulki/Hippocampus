@@ -13,7 +13,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
 {
     public static class ServerObjectBehaviour
     {
-        public static Connection server;
+        public static ServerConnection server;
 
         private static readonly Random rand = new Random();
         private const double ChangeBehaviourRatePerSecond = 0.1f;

@@ -17,7 +17,7 @@ using static PacketFunctions;
 
 public static class ClientFunctions
 {
-	public static Connection user;
+	public static ClientConnection user;
     public static PetClient self;
 
 

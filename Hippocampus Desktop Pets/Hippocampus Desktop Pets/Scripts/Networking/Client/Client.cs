@@ -16,7 +16,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using static Hippocampus_Desktop_Pets.Scripts.Core.GameCore;
-using Connection = Hippocampus_Desktop_Pets.Scripts.Networking.Base.Connection;
 
 namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
 {
@@ -29,7 +28,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             CONNECTED = 2
         }
 
-        private Connection user = null;
+        private ClientConnection user = null;
 
         private bool attemptConnect = false;
         public ClientStatus status = ClientStatus.IDLE;

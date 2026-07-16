@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 public static class PacketFunctions
 {
-    public static Connection udpBase;
+    public static SharedConnection udpBase;
 
     private static PacketType[] multipleUserDependentAcknowledgedTypes = { PacketType.USER_SERVER_SENT_DATA, PacketType.MOVEMENT_SEND_AUTHORITY_POSITION, PacketType.USER_LOGIN_REQUEST, PacketType.PETTING };
     private static PacketType[] singleUserDependent = { PacketType.USER_LOGIN_SERVER_RESPONSE, PacketType.REFUSE_CONNECTION, PacketType.MOVEMENT_END_DRAG, PacketType.ACKNOWLEDGEMENT  };
@@ -58,7 +58,7 @@ public static class PacketFunctions
         return packedPacket;
     }
 
-    public static void AcknowledgementRemoveIfLessRelevant(Connection bas, PacketType type, int tick)
+    public static void AcknowledgementRemoveIfLessRelevant(SharedConnection bas, PacketType type, int tick)
     {
         List<PacketData> packets = bas.packetsAwaitingAcknowledgement;
         List<PacketData> toRemove = new List<PacketData>();
@@ -83,7 +83,7 @@ public static class PacketFunctions
     }
 
 
-    public static void ProcessAcknowledgement(Connection bas, PacketData packet)
+    public static void ProcessAcknowledgement(SharedConnection bas, PacketData packet)
     {
         int ackType = int.Parse(packet.messageParts[0]);
         int ackTick = int.Parse(packet.messageParts[1]);
@@ -108,9 +108,7 @@ public static class PacketFunctions
 
     private static void SendPacket(PacketData packet, bool acknowledgement = false)
     {
-        NormalEndPoint svEndPoint = new NormalEndPoint(new IPEndPoint(IPAddress.Parse("127.0.0.1"), 27016));
-        packet.destination = svEndPoint;
-        udpBase.Send(PacketSetupper(packet), svEndPoint);
+        if (udpBase is ClientConnection) ((ClientConnection)udpBase).Send(PacketSetupper(packet));
 
         if (!acknowledgement)
         {
