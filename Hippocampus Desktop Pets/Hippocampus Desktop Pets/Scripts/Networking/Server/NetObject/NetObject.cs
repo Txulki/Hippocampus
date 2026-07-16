@@ -8,8 +8,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server.NetObject
 {
     public class NetObject
     {
-        protected int x;
-        protected int y;
+        public int x;
+        public int y;
 
         private int width;
         private int height;

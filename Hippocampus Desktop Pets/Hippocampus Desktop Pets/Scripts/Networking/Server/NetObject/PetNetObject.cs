@@ -142,14 +142,14 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server.NetObject
                 this.y += mass;
                 floored = false;
             }
-            else { floored = true; }
-
-        
+            else { 
+                floored = true;
+            }
         }
 
         public bool canMoveRight()
         {
-            if (this.x > GameCore.window.Width - this.width * 4) return false;
+            if (this.x > GameCore.GAME_WORLD_WIDTH - this.width * 4) return false;
             else return true;
         }
 

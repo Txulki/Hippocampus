@@ -52,7 +52,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
         public WorldCoord ToWorld()
         {
             return new WorldCoord(
-                (int)MathF.Round(X * GameCore.ScreenRatio),
+                (int)MathF.Round((X - GameCore.GameWorldWidthOffset) * GameCore.ScreenRatio) ,
                 (int)MathF.Round(Y * GameCore.ScreenRatio));
         }
 

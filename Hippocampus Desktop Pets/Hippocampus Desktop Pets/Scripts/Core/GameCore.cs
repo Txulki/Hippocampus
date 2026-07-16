@@ -58,14 +58,18 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
         }
 
         //Screen size parameters:
-        public const int GAME_WORLD_WIDTH = 1920; //Server-side screen size.
-        public const int GAME_WORLD_HEIGHT = 1080;
+        public const int GAME_WORLD_WIDTH = 1080; //Server-side screen size.
+        public const int GAME_WORLD_HEIGHT = 720;
+
+        private static int _worldWidthDifference = 0;
+        public static int GameWorldWidthOffset { get { return _worldWidthDifference; } set { if (value >= 0) _worldWidthDifference = value; } }
 
         public static float ScreenRatio = 1;
 
         public static async Task MainLoop()
         {
-            ScreenRatio = (float)PrimaryScreenSize.Height / (float)GAME_WORLD_WIDTH;
+            ScreenRatio = (float)PrimaryScreenSize.Height / (float)GAME_WORLD_HEIGHT;
+            GameWorldWidthOffset = (GAME_WORLD_WIDTH - (int)Math.Round(PrimaryScreenSize.Width * ScreenRatio)) / 2;
             StartGame();
            
             int targetFps = 60;

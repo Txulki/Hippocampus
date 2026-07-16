@@ -44,42 +44,46 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
                 if (pet.Petting) pet.PettingTimer += deltaSinceLastPos;
 
                 if (pet.HasDragger() && !pet.IsFloored()) {
+                    pet.SitIdle();
                     return;
                 }
 
                 if (!pet.IsFloored()) return;
-                double modifier = 1f;
-                if (pet.GetAnim() == "Sleep")
+
+                if (pet.x < 0) pet.Walk(false);
+                else if (pet.x > GameCore.GAME_WORLD_WIDTH) pet.Walk(true);
+                else
                 {
-                    modifier *= 0.3f;
+                    double modifier = 1f;
+                    if (pet.GetAnim() == "Sleep")
+                    {
+                        modifier *= 0.3f;
+                    }
+                    double changeBehaviourChance = ChangeBehaviourRatePerSecond * modifier * deltaSinceLastPos;
+                    if (rand.NextDouble() < changeBehaviourChance)
+                    {
+                        Narrator.Log("Changing behaviour of " + pet.GetName());
+                        double roll = rand.NextDouble();
+
+                        if (roll < pet.SitChance)
+                        {
+                            pet.SitIdle();
+                        }
+                        else if (roll < pet.WalkChance + pet.SitChance)
+                        {
+                            int randFlip = rand.Next(0, 2);
+                            if (randFlip == 0 && pet.canMoveLeft()) pet.Walk(true);
+                            else if (randFlip == 0 && pet.canMoveRight()) pet.Walk(false);
+                            else if (randFlip == 1 && pet.canMoveRight()) pet.Walk(false);
+                            else if (randFlip == 1 && pet.canMoveLeft()) pet.Walk(true);
+                            else pet.SitIdle();
+                        }
+                        else if (roll < pet.WalkChance + pet.SitChance + pet.SleepChance)
+                        {
+                            pet.Sleep();
+                        }
+                    }
                 }
-                double changeBehaviourChance = ChangeBehaviourRatePerSecond * modifier * deltaSinceLastPos;
-                if(rand.NextDouble() < changeBehaviourChance)
-                {
-                    Narrator.Log("Changing behaviour of " + pet.GetName());
-                    double roll = rand.NextDouble();
-
-                    if(roll < pet.SitChance)
-                    {
-                        pet.SitIdle();
-                    }
-                    else if(roll < pet.WalkChance + pet.SitChance)
-                    {
-                        int randFlip = rand.Next(0, 2);
-                        if (randFlip == 0 && pet.canMoveLeft()) pet.Walk(true);
-                        else if (randFlip == 0 && pet.canMoveRight()) pet.Walk(false);
-                        else if (randFlip == 1 && pet.canMoveRight()) pet.Walk(false);
-                        else if (randFlip == 1 && pet.canMoveLeft()) pet.Walk(true);
-                        else pet.SitIdle();
-                    }
-                    else if(roll < pet.WalkChance + pet.SitChance + pet.SleepChance)
-                    {
-                        pet.Sleep();
-                    }
-                }
-
-                
-
             }
         }
     }
