@@ -45,16 +45,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
 
         private void OnLobbyChatUpdate(LobbyChatUpdate_t data)
         {
-            var changedUser = new CSteamID(data.m_ulSteamIDUserChanged);
-
-            if ((EChatMemberStateChange)data.m_rgfChatMemberStateChange ==
-                EChatMemberStateChange.k_EChatMemberStateChangeEntered)
-            {
-                Debug.WriteLine(
-                    SteamFriends.GetFriendPersonaName(changedUser) +
-                    " joined."
-                );
-            }
+            Debug.WriteLine(":D");
         }
 
         private void OnSessionRequest(SteamNetworkingMessagesSessionRequest_t data)
