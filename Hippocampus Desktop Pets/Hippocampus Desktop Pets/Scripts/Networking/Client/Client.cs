@@ -3,6 +3,7 @@ using Hippocampus_Desktop_Pets.Scripts.Networking;
 using Hippocampus_Desktop_Pets.Scripts.Networking.Base;
 using Hippocampus_Desktop_Pets.Scripts.Objects;
 using Hippocampus_Desktop_Pets.Scripts.Objects.Pet;
+using Steamworks;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -14,6 +15,8 @@ using System.Runtime.InteropServices.Swift;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using static Hippocampus_Desktop_Pets.Scripts.Core.GameCore;
+using Connection = Hippocampus_Desktop_Pets.Scripts.Networking.Base.Connection;
 
 namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
 {
@@ -26,7 +29,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             CONNECTED = 2
         }
 
-        private UdpUser user = null;
+        private Connection user = null;
 
         private bool attemptConnect = false;
         public ClientStatus status = ClientStatus.IDLE;
@@ -50,26 +53,42 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             this.id = id;
         }
 
-        public void ConnectClient()
+        public void ConnectClient(NetworkMode netMode)
         {
-            var result = MessageBox.Show(
-            "Do you want to connect to the REAL hosted server?",
-            "Confirm Connection",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question);
+            if(netMode == NetworkMode.Normal)
+            {
+                var result = MessageBox.Show(
+                "Do you want to connect to the REAL hosted server?",
+                "Confirm Connection",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
 
-            bool userChoice = result == DialogResult.Yes;
+                bool userChoice = result == DialogResult.Yes;
 
-            Narrator.Log("Client connecting to server");
+                Debug.WriteLine("Attempting to connect client to server");
+
+                string ip = "127.0.0.1";
+                if (userChoice == true)
+                {
+                    ip = "kabutor.zapto.org";
+                }
+                user = UdpUser.ConnectTo(ip, 27016);
+                Debug.WriteLine("Attemped connection");
+
+                ClientFunctions.user = user;
+                ClientFunctions.self = this.petClient;
+
+                _ = ListenForMessages();
+
+                status = ClientStatus.CONNECTING;
+            }
+        }
+
+        public void ConnectSteamClient(CSteamID host)
+        {
             Debug.WriteLine("Attempting to connect client to server");
 
-            string ip = "127.0.0.1";
-            if(userChoice == true)
-            {
-                ip = "kabutor.zapto.org";
-            }
-            user = UdpUser.ConnectTo(ip, 27016);
-            Debug.WriteLine("Attemped connection");
+            user = new TSteamUser();
 
             ClientFunctions.user = user;
             ClientFunctions.self = this.petClient;
@@ -79,14 +98,16 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             status = ClientStatus.CONNECTING;
         }
 
-
         private async Task ListenForMessages()
         {
             while (true)
             {
                 try
                 { 
-                    var received = await user.Receive();
+                    Received? r = await user.Receive();
+                    if (r == null) return;
+
+                    Received received = (Received)r;
                     
                     user.messagesInQueue.Add(received);
 

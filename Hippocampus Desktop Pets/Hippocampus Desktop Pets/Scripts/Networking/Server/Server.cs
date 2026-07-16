@@ -1,6 +1,7 @@
 ﻿using Hippocampus_Desktop_Pets.Scripts.Core;
 using Hippocampus_Desktop_Pets.Scripts.Networking.Base;
 using Hippocampus_Desktop_Pets.Scripts.Networking.Server.NetObject;
+using Steamworks;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -10,12 +11,14 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using static Hippocampus_Desktop_Pets.Scripts.Core.GameCore;
+using Connection = Hippocampus_Desktop_Pets.Scripts.Networking.Base.Connection;
 
 namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
 {
     public class Server 
     {
-        UdpListener sv;
+        Connection sv;
 
         bool running = false;
         int tick = 0;
@@ -27,13 +30,22 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
         {
             while (true)
             {
-                Received received = await sv.Receive();
+                try
+                {
+                    Received? received = await sv.Receive();
+                    if (received == null) return;
+                    sv.messagesInQueue.Add((Received)received);
 
-                sv.messagesInQueue.Add(received);
+                    if (((Received)received).Message == "quit")
+                        break;
+                }
+                catch(Exception e)
+                {
+                    Debug.WriteLine(e.ToString());
+                }
+
                 // GD.Print("server:" + received.Message);
 
-                if (received.Message == "quit")
-                    break;
             }
         }
 
@@ -64,10 +76,20 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             }
         }
 
-        public void StartServer()
+        public async void StartServer(NetworkMode netMode)
         {
-            sv = new UdpListener();
-            _ = ListenForMessages();
+            if(netMode == NetworkMode.Normal)
+            {
+                sv = new UdpListener();
+                _ = ListenForMessages();
+            }
+            else if(netMode == NetworkMode.Steam)
+            {
+                sv = new SteamListener();
+                ((SteamListener)sv).StartSteamServer();
+                _ = ListenForMessages();
+            }
+
             ServerFunctions.server = sv;
             ServerObjectBehaviour.server = sv;
 
@@ -107,7 +129,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             ServerFunctions.SendRepeatedWaitingAcknowledgement();
         }
 
-        private void ReadReceived(string Message, IPEndPoint Sender)
+        private void ReadReceived(string Message, TEndPoint Sender)
         {
             Received received = new Received();
             received.Message = Message;

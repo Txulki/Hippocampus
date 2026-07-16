@@ -30,7 +30,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
 
 	public struct PacketData
 	{
-        public IPEndPoint destination; //Only really for server I guess...
+        public TEndPoint destination; //Only really for server I guess...
 
         public PacketType type;
 		public PacketCategory category;
@@ -47,22 +47,13 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
 
 	public struct Received
 	{
-		public IPEndPoint Sender;
+		public TEndPoint Sender;
 		public string Message;
 	}
 
-	public abstract class UdpBase
+	public abstract class UdpBase : Connection
 	{
 		protected UdpClient Client;
-
-        public List<Received> messagesInQueue = new List<Received>();
-        public List<PacketData> packetsAwaitingAcknowledgement = new List<PacketData>();
-
-        public PacketData[] mainTypesTimesLog = GeneralFunctions.InitializePacketArrayPerType();
-
-		public int tick = 0;
-
-		public bool isServer = false;
 
         protected UdpBase(bool isServer)
 		{
@@ -71,24 +62,24 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
 			this.isServer = isServer;
 		}
 
-		public async Task<Received> Receive()
+		public override async Task<Received?> Receive()
 		{
 			var result = await Client.ReceiveAsync();
 
-            return new Received()
+			return new Received()
 			{
 				Message = Encoding.ASCII.GetString(result.Buffer, 0, result.Buffer.Length),
-				Sender = result.RemoteEndPoint
+				Sender = new NormalEndPoint(result.RemoteEndPoint)
 			};
 			
 
         }
 
-		public void Send(string message, IPEndPoint endpoint)
+		public override void Send(string message, TEndPoint endpoint)
 		{
 			var datagram = Encoding.ASCII.GetBytes(message);
 
-			if (isServer) Client.Send(datagram, datagram.Length, endpoint);
+            if(isServer) Client.Send(datagram, datagram.Length, ((NormalEndPoint)endpoint).ipEndPoint);
 			else Client.Send(datagram, datagram.Length);
 		}
     }

@@ -20,13 +20,13 @@ public class ServerClient : NetObject
         }
     }
 
-    internal IPEndPoint endPoint;
+    internal TEndPoint endPoint;
     internal int id;
     internal PetNetObject pet;
 
     public List<MovementLogEntry> movementLog = new List<MovementLogEntry>();
 
-    public ServerClient(IPEndPoint sender)
+    public ServerClient(TEndPoint sender)
     {
         this.endPoint = sender;
     }

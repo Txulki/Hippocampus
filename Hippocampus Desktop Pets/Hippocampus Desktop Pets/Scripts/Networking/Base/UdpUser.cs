@@ -10,7 +10,6 @@ using System.Text;
 public class UdpUser : UdpBase
 {
     public int tick = 0;
-    public List<PetClient> clientsInServer = new List<PetClient>();
 
     private UdpUser() : base(false) { }
 

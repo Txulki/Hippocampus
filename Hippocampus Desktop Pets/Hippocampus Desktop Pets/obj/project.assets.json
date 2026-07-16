@@ -2,6 +2,45 @@
   "version": 3,
   "targets": {
     "net9.0-windows7.0": {
+      "Facepunch.Steamworks.Dll/1.62.0": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.0/_._": {}
+        },
+        "runtime": {
+          "lib/netstandard2.0/_._": {}
+        },
+        "runtimeTargets": {
+          "runtimes/linux-x64/native/libsteam_api.so": {
+            "assetType": "native",
+            "rid": "linux-x64"
+          },
+          "runtimes/linux-x86/native/libsteam_api.so": {
+            "assetType": "native",
+            "rid": "linux-x86"
+          },
+          "runtimes/osx/native/libsteam_api.dylib": {
+            "assetType": "native",
+            "rid": "osx"
+          },
+          "runtimes/win-x64/native/steam_api64.dll": {
+            "assetType": "native",
+            "rid": "win-x64"
+          },
+          "runtimes/win-x64/native/steam_api64.lib": {
+            "assetType": "native",
+            "rid": "win-x64"
+          },
+          "runtimes/win-x86/native/steam_api.dll": {
+            "assetType": "native",
+            "rid": "win-x86"
+          },
+          "runtimes/win-x86/native/steam_api.lib": {
+            "assetType": "native",
+            "rid": "win-x86"
+          }
+        }
+      },
       "Newtonsoft.Json/13.0.3": {
         "type": "package",
         "compile": {
@@ -14,10 +53,65 @@
             "related": ".xml"
           }
         }
+      },
+      "Steamworks.NET/2024.8.0": {
+        "type": "package",
+        "compile": {
+          "ref/netstandard2.1/Steamworks.NET.dll": {}
+        },
+        "runtime": {
+          "lib/netstandard2.1/Steamworks.NET.dll": {}
+        },
+        "runtimeTargets": {
+          "runtimes/linux-x64/lib/netstandard2.1/Steamworks.NET.dll": {
+            "assetType": "runtime",
+            "rid": "linux-x64"
+          },
+          "runtimes/linux-x86/lib/netstandard2.1/Steamworks.NET.dll": {
+            "assetType": "runtime",
+            "rid": "linux-x86"
+          },
+          "runtimes/osx-x64/lib/netstandard2.1/Steamworks.NET.dll": {
+            "assetType": "runtime",
+            "rid": "osx-x64"
+          },
+          "runtimes/osx-x86/lib/netstandard2.1/Steamworks.NET.dll": {
+            "assetType": "runtime",
+            "rid": "osx-x86"
+          },
+          "runtimes/win-x64/lib/netstandard2.1/Steamworks.NET.dll": {
+            "assetType": "runtime",
+            "rid": "win-x64"
+          },
+          "runtimes/win-x86/lib/netstandard2.1/Steamworks.NET.dll": {
+            "assetType": "runtime",
+            "rid": "win-x86"
+          }
+        }
       }
     }
   },
   "libraries": {
+    "Facepunch.Steamworks.Dll/1.62.0": {
+      "sha512": "cZPBPLI8BLlGatEUH+jkNGuKadAZ+SH81MUdyc+Ss05Eq05Tlx984eo9A3bnBksc/5tNF6v8yRYBkXGmAy393w==",
+      "type": "package",
+      "path": "facepunch.steamworks.dll/1.62.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "facepunch.steamworks.dll.1.62.0.nupkg.sha512",
+        "facepunch.steamworks.dll.nuspec",
+        "lib/netstandard2.0/_._",
+        "runtimes/linux-x64/native/libsteam_api.so",
+        "runtimes/linux-x86/native/libsteam_api.so",
+        "runtimes/osx/native/libsteam_api.dylib",
+        "runtimes/win-x64/native/steam_api64.dll",
+        "runtimes/win-x64/native/steam_api64.lib",
+        "runtimes/win-x86/native/steam_api.dll",
+        "runtimes/win-x86/native/steam_api.lib"
+      ]
+    },
     "Newtonsoft.Json/13.0.3": {
       "sha512": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ==",
       "type": "package",
@@ -47,11 +141,33 @@
         "newtonsoft.json.nuspec",
         "packageIcon.png"
       ]
+    },
+    "Steamworks.NET/2024.8.0": {
+      "sha512": "FHTj80ZyT09d0XwSnhE8+e6r/hwpp1+PmQ3RZbUqlyEQCVNrWDVmdA1ElIgQgx72XGIkF947kXL53z51puGD2g==",
+      "type": "package",
+      "path": "steamworks.net/2024.8.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/netstandard2.1/Steamworks.NET.dll",
+        "readme.md",
+        "ref/netstandard2.1/Steamworks.NET.dll",
+        "runtimes/linux-x64/lib/netstandard2.1/Steamworks.NET.dll",
+        "runtimes/linux-x86/lib/netstandard2.1/Steamworks.NET.dll",
+        "runtimes/osx-x64/lib/netstandard2.1/Steamworks.NET.dll",
+        "runtimes/osx-x86/lib/netstandard2.1/Steamworks.NET.dll",
+        "runtimes/win-x64/lib/netstandard2.1/Steamworks.NET.dll",
+        "runtimes/win-x86/lib/netstandard2.1/Steamworks.NET.dll",
+        "steamworks.net.2024.8.0.nupkg.sha512",
+        "steamworks.net.nuspec"
+      ]
     }
   },
   "projectFileDependencyGroups": {
     "net9.0-windows7.0": [
-      "Newtonsoft.Json >= 13.0.3"
+      "Facepunch.Steamworks.Dll >= 1.62.0",
+      "Newtonsoft.Json >= 13.0.3",
+      "Steamworks.NET >= 2024.8.0"
     ]
   },
   "packageFolders": {
@@ -105,9 +221,17 @@
       "net9.0-windows7.0": {
         "targetAlias": "net9.0-windows",
         "dependencies": {
+          "Facepunch.Steamworks.Dll": {
+            "target": "Package",
+            "version": "[1.62.0, )"
+          },
           "Newtonsoft.Json": {
             "target": "Package",
             "version": "[13.0.3, )"
+          },
+          "Steamworks.NET": {
+            "target": "Package",
+            "version": "[2024.8.0, )"
           }
         },
         "imports": [

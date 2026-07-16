@@ -1,4 +1,5 @@
 ﻿using Hippocampus_Desktop_Pets.Scripts.Core;
+using Hippocampus_Desktop_Pets.Scripts.Networking.Base;
 using Hippocampus_Desktop_Pets.Scripts.Networking.Server.NetObject;
 using System;
 using System.Collections.Generic;
@@ -12,7 +13,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
 {
     public static class ServerObjectBehaviour
     {
-        public static UdpListener server;
+        public static Connection server;
 
         private static readonly Random rand = new Random();
         private const double ChangeBehaviourRatePerSecond = 0.1f;

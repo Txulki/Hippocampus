@@ -58,7 +58,7 @@ public static class PacketFunctions
         return packedPacket;
     }
 
-    public static void AcknowledgementRemoveIfLessRelevant(UdpBase bas, PacketType type, int tick)
+    public static void AcknowledgementRemoveIfLessRelevant(Connection bas, PacketType type, int tick)
     {
         List<PacketData> packets = bas.packetsAwaitingAcknowledgement;
         List<PacketData> toRemove = new List<PacketData>();
@@ -83,7 +83,7 @@ public static class PacketFunctions
     }
 
 
-    public static void ProcessAcknowledgement(UdpBase bas, PacketData packet)
+    public static void ProcessAcknowledgement(Connection bas, PacketData packet)
     {
         int ackType = int.Parse(packet.messageParts[0]);
         int ackTick = int.Parse(packet.messageParts[1]);
@@ -108,7 +108,7 @@ public static class PacketFunctions
 
     private static void SendPacket(PacketData packet, bool acknowledgement = false)
     {
-        IPEndPoint svEndPoint = new IPEndPoint(IPAddress.Parse("127.0.0.1"), 27016);
+        NormalEndPoint svEndPoint = new NormalEndPoint(new IPEndPoint(IPAddress.Parse("127.0.0.1"), 27016));
         packet.destination = svEndPoint;
         udpBase.Send(PacketSetupper(packet), svEndPoint);
 

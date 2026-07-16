@@ -11,17 +11,13 @@ public class UdpListener : UdpBase
 {
     private IPEndPoint _listenOn;
 
-    internal double acknowledgementResendTimer;
-
-    public List<ServerClient> connectedUsers = new List<ServerClient>();
-
-    public UdpListener() : this(new IPEndPoint(IPAddress.Any, 27016))
+    public UdpListener() : this(new NormalEndPoint(new IPEndPoint(IPAddress.Any, 27016)))
     {
     }
 
-    public UdpListener(IPEndPoint endpoint) : base(true)
+    public UdpListener(TEndPoint endpoint) : base(true)
     {
-        _listenOn = endpoint;
+        _listenOn = ((NormalEndPoint)endpoint).ipEndPoint;
         Client = new UdpClient(_listenOn);
     }
 

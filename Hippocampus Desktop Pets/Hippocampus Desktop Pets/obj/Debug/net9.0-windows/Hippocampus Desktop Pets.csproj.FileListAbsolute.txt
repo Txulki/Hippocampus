@@ -105,3 +105,18 @@ C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocamp
 C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\obj\Debug\net9.0-windows\Hippocampus Desktop Pets.pdb
 C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\obj\Debug\net9.0-windows\Hippocampus Desktop Pets.genruntimeconfig.cache
 C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\obj\Debug\net9.0-windows\ref\Hippocampus Desktop Pets.dll
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Steamworks.NET.dll
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libsteam_api.so
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libsteam_api.so
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\osx\native\libsteam_api.dylib
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\win-x64\native\steam_api64.dll
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\win-x64\native\steam_api64.lib
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\win-x86\native\steam_api.dll
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\win-x86\native\steam_api.lib
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\linux-x64\lib\netstandard2.1\Steamworks.NET.dll
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\linux-x86\lib\netstandard2.1\Steamworks.NET.dll
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\osx-x64\lib\netstandard2.1\Steamworks.NET.dll
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\osx-x86\lib\netstandard2.1\Steamworks.NET.dll
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\win-x64\lib\netstandard2.1\Steamworks.NET.dll
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\win-x86\lib\netstandard2.1\Steamworks.NET.dll
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\steam_appid.txt

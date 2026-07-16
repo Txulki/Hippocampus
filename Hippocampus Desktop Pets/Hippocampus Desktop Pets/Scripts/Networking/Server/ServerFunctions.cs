@@ -18,7 +18,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
 {
     public static class ServerFunctions
     {
-        public static UdpListener server;
+        public static Connection server;
 
 
         public static int GenerateNewClientID()
@@ -36,7 +36,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             return id;
         }
 
-        public static ServerClient GetPlayerFromEndpoint(IPEndPoint endpoint)
+        public static ServerClient GetPlayerFromEndpoint(TEndPoint endpoint)
         {
             ServerClient player = null;
             foreach (ServerClient client in server.connectedUsers)
@@ -60,7 +60,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
         }
 
 
-        public static void AcknowledgeIfNeeded(PacketData packet, IPEndPoint sender)
+        public static void AcknowledgeIfNeeded(PacketData packet, TEndPoint sender)
         {
             if (PacketFunctions.HasToSendAcknowledgement(packet))
             {
@@ -76,7 +76,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             Task.Delay(150).ContinueWith(o => { SendPacket(packet, foundClient); });
         }
 
-        public static void Send(PacketData packet, IPEndPoint endpoint)
+        public static void Send(PacketData packet, TEndPoint endpoint)
         {
             ServerClient foundClient = GetPlayerFromEndpoint(endpoint);
             if (foundClient == null) return;
@@ -249,7 +249,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
         //  MESSAGE TIME ID
         //
 
-        public static bool IsPacketTimeValid(PacketData packet, IPEndPoint endpoint)
+        public static bool IsPacketTimeValid(PacketData packet, TEndPoint endpoint)
         {
             bool timeValid = true;
 
@@ -258,7 +258,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             return timeValid;
         }
 
-        private static void IsUserDependentPacketTimeValid(PacketData packet, IPEndPoint endpoint, ref bool timeValid)
+        private static void IsUserDependentPacketTimeValid(PacketData packet, TEndPoint endpoint, ref bool timeValid)
         {
             timeValid = true;
 

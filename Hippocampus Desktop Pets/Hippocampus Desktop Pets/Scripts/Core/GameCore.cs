@@ -1,10 +1,12 @@
 ﻿using Hippocampus_Desktop_Pets.Scripts.Networking;
+using Hippocampus_Desktop_Pets.Scripts.Networking.Base;
 using Hippocampus_Desktop_Pets.Scripts.Networking.Client;
 using Hippocampus_Desktop_Pets.Scripts.Networking.Server;
 using Hippocampus_Desktop_Pets.Scripts.Objects;
 using Hippocampus_Desktop_Pets.Scripts.Objects.Pet;
 using Microsoft.VisualBasic;
 using Microsoft.VisualBasic.ApplicationServices;
+using Steamworks;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -32,6 +34,14 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
 
         public static Random random = new Random();
 
+        private static Callback<GameLobbyJoinRequested_t> gameLobbyJoinRequested;
+        private static Callback<LobbyEnter_t> lobbyEntered;
+        public enum NetworkMode
+        {
+            Steam,
+            Normal,
+        }
+
         //Primary screen:
         private static Size PrimaryScreenSize = Screen.PrimaryScreen.Bounds.Size;
 
@@ -58,8 +68,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
         }
 
         //Screen size parameters:
-        public const int GAME_WORLD_WIDTH = 3000; //Server-side screen size.
-        public const int GAME_WORLD_HEIGHT = 3000;
+        public const int GAME_WORLD_WIDTH = 1920; //Server-side screen size.
+        public const int GAME_WORLD_HEIGHT = 1080;
         public const float GAME_ASPECT_RATIO = (float)GAME_WORLD_WIDTH / GAME_WORLD_HEIGHT;
         public static float ObjectScaleModifier;
         private static float ScreenAspectRatio { get { return (float)PrimaryScreenSize.Width / PrimaryScreenSize.Height; } }
@@ -117,6 +127,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
                 double deltaTime = (frameStart - lastFrameTime).TotalSeconds;
                 lastFrameTime = frameStart; // Update for next frame
 
+                SteamAPI.RunCallbacks();
                 FrameLogic(deltaTime);
 
                 // Calculate elapsed time for the frame
@@ -208,11 +219,27 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             window.Invoke(() => window.InvalidateRegion());
         }
 
-        private static void StartGame()
+        private async static Task StartGame()
         {
             Debug.WriteLine("Starting Game");
             Narrator.Log("Desktop pet starting...");
 
+
+            NetworkMode netMode = NetworkMode.Normal;
+            SteamworksHelper.InitSteamworks(out bool success);
+            if(success)
+            {
+                //Run with Steamworks:
+                var doRunSteamworks = MessageBox.Show(
+                    "USE STEAM",
+                    "If not uses IP:ADDRESS",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question
+                );
+                if (doRunSteamworks == DialogResult.Yes) netMode = NetworkMode.Steam;
+
+
+            }
 
             //Server start:
             var doRunServer = MessageBox.Show(
@@ -226,42 +253,97 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             {
                 Narrator.Log("Starting server");
                 sv = new Server();
-                sv.StartServer();
+                sv.StartServer(netMode);
             }
-            
-
-            //Client start:
-            var doRunClient = MessageBox.Show(
-                "Would you like to run client?",
-                "Spawn pet!",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (doRunClient == DialogResult.Yes)
+            else
             {
-                string petnameInput = Interaction.InputBox(
-                "Enter pet name:",
-                "Spawn Pet",
-                "Bob");
-
-                if (!string.IsNullOrWhiteSpace(petnameInput))
+                if(NetworkMode.Steam == netMode)
                 {
-                    string chosenPet = "cat";
-                    Narrator.Log("Instantiating pet of type: " + chosenPet);
-                    PetObject cat = new PetObject(chosenPet, petnameInput, 500, 0);
-                    PetClient petClient = new PetClient(cat);
-                    gameObjects.Add(cat);
+                    gameLobbyJoinRequested =
+                        Callback<GameLobbyJoinRequested_t>.Create(OnGameLobbyJoinRequested);
 
-                    Narrator.Log("Starting client");
-                    self = new Client();
-                    self.petClient = petClient;
-                    self.ConnectClient();
+                    lobbyEntered =
+                        Callback<LobbyEnter_t>.Create(OnLobbyEntered);
                 }
-                else
+            }
+
+            if (netMode == NetworkMode.Normal)
+            {
+                //Client start:
+                var doRunClient = MessageBox.Show(
+                    "Would you like to run client?",
+                    "Spawn pet!",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (doRunClient == DialogResult.Yes)
                 {
-                    Narrator.Log("Did not choose a valid pet name");
-                }
+                    string petnameInput = Interaction.InputBox(
+                    "Enter pet name:",
+                    "Spawn Pet",
+                    "Bob");
 
+                    if (!string.IsNullOrWhiteSpace(petnameInput))
+                    {
+                        string chosenPet = "cat";
+                        Narrator.Log("Instantiating pet of type: " + chosenPet);
+                        PetObject cat = new PetObject(chosenPet, petnameInput, 500, 0);
+                        PetClient petClient = new PetClient(cat);
+                        gameObjects.Add(cat);
+
+                        Narrator.Log("Starting client");
+                        self = new Client();
+                        self.petClient = petClient;
+                        self.ConnectClient(netMode);
+                    }
+                    else
+                    {
+                        Narrator.Log("Did not choose a valid pet name");
+                    }
+
+                }
+            }
+        }
+
+        private static void OnGameLobbyJoinRequested(GameLobbyJoinRequested_t data)
+        {
+            Debug.WriteLine("Received lobby invite!");
+
+            SteamMatchmaking.JoinLobby(data.m_steamIDLobby);
+        }
+
+        private static void OnLobbyEntered(LobbyEnter_t data)
+        {
+            CSteamID lobbyId = new CSteamID(data.m_ulSteamIDLobby);
+
+            Debug.WriteLine("Joined lobby!");
+
+            //The lobby owner is the host.
+            CSteamID host = SteamMatchmaking.GetLobbyOwner(lobbyId);
+
+
+
+            string petnameInput = Interaction.InputBox(
+                    "Enter pet name:",
+                    "Spawn Pet",
+                    "Bob");
+
+            if (!string.IsNullOrWhiteSpace(petnameInput))
+            {
+                string chosenPet = "cat";
+                Narrator.Log("Instantiating pet of type: " + chosenPet);
+                PetObject cat = new PetObject(chosenPet, petnameInput, 500, 0);
+                PetClient petClient = new PetClient(cat);
+                gameObjects.Add(cat);
+
+                Narrator.Log("Starting client");
+                self = new Client();
+                self.petClient = petClient;
+                self.ConnectSteamClient(host);
+            }
+            else
+            {
+                Narrator.Log("Did not choose a valid pet name");
             }
         }
 
