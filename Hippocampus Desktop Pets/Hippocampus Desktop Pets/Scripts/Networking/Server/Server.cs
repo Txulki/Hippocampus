@@ -17,7 +17,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
 {
     public class Server 
     {
-        ServerConnection sv;
+        public ServerConnection connection;
 
         bool running = false;
         int tick = 0;
@@ -31,9 +31,9 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             {
                 try
                 {
-                    Received? received = await sv.Receive();
+                    Received? received = await connection.Receive();
                     if (received == null) return;
-                    sv.messagesInQueue.Add((Received)received);
+                    connection.messagesInQueue.Add((Received)received);
 
                     if (((Received)received).Message == "quit")
                         break;
@@ -54,7 +54,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             deltaSinceLastPos += delta;
             if (running)
             {
-                if (GeneralFunctions.isTimerOverTimeoutDelta(ref sv.acknowledgementResendTimer, delta, 0.1f))
+                if (GeneralFunctions.isTimerOverTimeoutDelta(ref connection.acknowledgementResendTimer, delta, 0.1f))
                 {
                     AcknowledgementUpdater();
                     tick++;
@@ -79,18 +79,18 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
         {
             if(netMode == NetworkMode.Normal)
             {
-                sv = new UdpListener();
+                connection = new UdpListener();
                 _ = ListenForMessages();
             }
             else if(netMode == NetworkMode.Steam)
             {
-                sv = new SteamListener();
-                ((SteamListener)sv).StartSteamServer();
+                connection = new SteamListener();
+                ((SteamListener)connection).StartSteamServer();
                 _ = ListenForMessages();
             }
 
-            ServerFunctions.server = sv;
-            ServerObjectBehaviour.server = sv;
+            ServerFunctions.server = connection;
+            ServerObjectBehaviour.server = connection;
 
             /*var scene = ResourceLoader.Load<PackedScene>("res://Scenes/world.tscn");
             GetTree().ChangeSceneToPacked(scene);*/
@@ -102,22 +102,22 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
 
         private void ReadMessageQueue()
         {
-            if (sv.messagesInQueue.Count > 0)
+            if (connection.messagesInQueue.Count > 0)
             {
                 ServerFunctions.CleanTempLastPacketArrays();
                 List<Received> toRemove = new List<Received>();
                 //There are messages awaiting to be read.
 
-                for(int i = 0; i < sv.messagesInQueue.Count; i++)
+                for(int i = 0; i < connection.messagesInQueue.Count; i++)
                 {
-                    Received awaitingMessage = sv.messagesInQueue[i];
+                    Received awaitingMessage = connection.messagesInQueue[i];
                     toRemove.Add(awaitingMessage);
                     ReadReceived(awaitingMessage.Message, awaitingMessage.Sender);
                 }
 
                 foreach (Received messageToRemove in toRemove)
                 {
-                    sv.messagesInQueue.Remove(messageToRemove);
+                    connection.messagesInQueue.Remove(messageToRemove);
                 }
                 ServerFunctions.SetUpdateLastPacketArrays();
             }
@@ -217,7 +217,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
                     break;
                 case PacketType.ACKNOWLEDGEMENT:
                     Narrator.Log("Server: received acknowledgement");
-                    PacketFunctions.ProcessAcknowledgement(sv, packet);
+                    PacketFunctions.ProcessAcknowledgement(connection, packet);
                     break;
 
 

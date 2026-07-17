@@ -16,6 +16,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Schema;
+using static System.Net.Mime.MediaTypeNames;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace Hippocampus_Desktop_Pets.Scripts.Core
@@ -41,6 +42,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             Steam,
             Normal,
         }
+        private static NetworkMode networkMode = NetworkMode.Normal;
+        private static CSteamID steamID = CSteamID.Nil;
 
         //Primary screen:
         private static Size PrimaryScreenSize = Screen.PrimaryScreen.Bounds.Size;
@@ -225,7 +228,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             Narrator.Log("Desktop pet starting...");
 
 
-            NetworkMode netMode = NetworkMode.Normal;
+            networkMode = NetworkMode.Normal;
             SteamworksHelper.InitSteamworks(out bool success);
             if(success)
             {
@@ -236,9 +239,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question
                 );
-                if (doRunSteamworks == DialogResult.Yes) netMode = NetworkMode.Steam;
-
-
+                if (doRunSteamworks == DialogResult.Yes)
+                {
+                    networkMode = NetworkMode.Steam;
+                    steamID = SteamUser.GetSteamID();
+                }
             }
 
             //Server start:
@@ -249,15 +254,13 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
                 MessageBoxIcon.Question
             );
 
-            if(doRunServer == DialogResult.Yes)
+            if (doRunServer == DialogResult.Yes)
             {
-                Narrator.Log("Starting server");
-                sv = new Server();
-                sv.StartServer(netMode);
+                HostWithParams(networkMode);
             }
             else
             {
-                if(NetworkMode.Steam == netMode)
+                if (NetworkMode.Steam == networkMode)
                 {
                     gameLobbyJoinRequested =
                         Callback<GameLobbyJoinRequested_t>.Create(OnGameLobbyJoinRequested);
@@ -266,8 +269,15 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
                         Callback<LobbyEnter_t>.Create(OnLobbyEntered);
                 }
             }
+        }
 
-            if (netMode == NetworkMode.Normal)
+        private static void HostWithParams(NetworkMode mode)
+        {
+            Narrator.Log("Starting server");
+            sv = new Server();
+            sv.StartServer(mode);
+
+            if (mode == NetworkMode.Normal)
             {
                 //Client start:
                 var doRunClient = MessageBox.Show(
@@ -278,30 +288,40 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
 
                 if (doRunClient == DialogResult.Yes)
                 {
-                    string petnameInput = Interaction.InputBox(
+                    RunClientWithParams(mode, null);
+                }
+            }
+            else if(mode == NetworkMode.Steam)
+            {
+                RunClientWithParams(mode, steamID);
+            }
+        }
+
+        private static void RunClientWithParams(NetworkMode mode, CSteamID? connectTo = null)
+        {
+            string petnameInput = Interaction.InputBox(
                     "Enter pet name:",
                     "Spawn Pet",
                     "Bob");
 
-                    if (!string.IsNullOrWhiteSpace(petnameInput))
-                    {
-                        string chosenPet = "cat";
-                        Narrator.Log("Instantiating pet of type: " + chosenPet);
-                        PetObject cat = new PetObject(chosenPet, petnameInput, 500, 0);
-                        PetClient petClient = new PetClient(cat);
-                        gameObjects.Add(cat);
+            if (!string.IsNullOrWhiteSpace(petnameInput))
+            {
+                string chosenPet = "cat";
+                Narrator.Log("Instantiating pet of type: " + chosenPet);
+                PetObject cat = new PetObject(chosenPet, petnameInput, 500, 0);
+                PetClient petClient = new PetClient(cat);
+                gameObjects.Add(cat);
 
-                        Narrator.Log("Starting client");
-                        self = new Client();
-                        self.petClient = petClient;
-                        self.ConnectClient(netMode);
-                    }
-                    else
-                    {
-                        Narrator.Log("Did not choose a valid pet name");
-                    }
+                Narrator.Log("Starting client");
+                self = new Client();
+                self.petClient = petClient;
 
-                }
+                if (mode == NetworkMode.Normal) self.ConnectClient(mode);
+                else if (mode == NetworkMode.Steam) self.ConnectSteamClient((CSteamID)connectTo);
+            }
+            else
+            {
+                Narrator.Log("Did not choose a valid pet name");
             }
         }
 
@@ -321,28 +341,47 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             //The lobby owner is the host.
             CSteamID host = SteamMatchmaking.GetLobbyOwner(lobbyId);
 
-            string petnameInput = Interaction.InputBox(
-                    "Enter pet name:",
-                    "Spawn Pet",
-                    "Bob");
+            RunClientWithParams(networkMode, host);
+        }
 
-            if (!string.IsNullOrWhiteSpace(petnameInput))
+        //LOOPBACK CONNECTION HAS TO BE TROUGH GAMECORE
+        public static void AddMessageToServer(string msg)
+        {
+            if(networkMode == NetworkMode.Steam)
             {
-                string chosenPet = "cat";
-                Narrator.Log("Instantiating pet of type: " + chosenPet);
-                PetObject cat = new PetObject(chosenPet, petnameInput, 500, 0);
-                PetClient petClient = new PetClient(cat);
-                gameObjects.Add(cat);
+                if (sv != null)
+                {
+                    Received Message = new Received
+                    {
+                        Message = msg,
+                        Sender = new SteamEndPoint(steamID),
+                    };
 
-                Narrator.Log("Starting client");
-                self = new Client();
-                self.petClient = petClient;
-                self.ConnectSteamClient(host);
+                    sv.connection.messagesInQueue.Add(Message);
+                }
             }
-            else
+        }
+
+        public static void AddMessageToClient(string msg)
+        {
+            if(networkMode == NetworkMode.Steam)
             {
-                Narrator.Log("Did not choose a valid pet name");
+                if(self != null)
+                {
+                    Received Message = new Received
+                    {
+                        Message = msg,
+                        Sender = new SteamEndPoint(steamID)
+                    };
+
+                    self.connection.messagesInQueue.Add(Message);
+                }
             }
+        }
+
+        public static bool IsCSteamIdSelf(CSteamID id)
+        {
+            return id.Equals(steamID);
         }
 
         public static bool IsClientUp()

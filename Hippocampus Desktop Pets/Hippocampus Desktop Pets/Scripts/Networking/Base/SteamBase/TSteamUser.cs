@@ -1,4 +1,5 @@
-﻿using Steamworks;
+﻿using Hippocampus_Desktop_Pets.Scripts.Core;
+using Steamworks;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -54,32 +55,42 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
         {
             SteamEndPoint steamEndPoint = (SteamEndPoint)serverEndpoint;
 
-            byte[] data = Encoding.UTF8.GetBytes(message);
-            GCHandle handle = GCHandle.Alloc(data, GCHandleType.Pinned);
-
-            SteamNetworkingIdentity identity = new SteamNetworkingIdentity();
-            identity.SetSteamID64(steamEndPoint.steamID.m_SteamID);
-
-            try
+           
+            if (GameCore.IsCSteamIdSelf(steamEndPoint.steamID))
             {
-                IntPtr ptr = handle.AddrOfPinnedObject();
-                EResult result = SteamNetworkingMessages.SendMessageToUser(
-                    ref identity,
-                    ptr,
-                    (uint)data.Length,
-                    k_nSteamNetworkingSend_Unreliable,
-                    0
-                );
+                GameCore.AddMessageToServer(message);
+            }
+            else
+            {
+                byte[] data = Encoding.UTF8.GetBytes(message);
+                GCHandle handle = GCHandle.Alloc(data, GCHandleType.Pinned);
 
-                if (result != EResult.k_EResultOK)
+                SteamNetworkingIdentity identity = new SteamNetworkingIdentity();
+                identity.SetSteamID64(steamEndPoint.steamID.m_SteamID);
+
+                try
                 {
-                    Debug.WriteLine($"Send failed: {result}");
+                    IntPtr ptr = handle.AddrOfPinnedObject();
+                    EResult result = SteamNetworkingMessages.SendMessageToUser(
+                        ref identity,
+                        ptr,
+                        (uint)data.Length,
+                        k_nSteamNetworkingSend_Unreliable,
+                        0
+                    );
+
+                    if (result != EResult.k_EResultOK)
+                    {
+                        Debug.WriteLine($"Send failed: {result}");
+                    }
+                }
+                finally
+                {
+                    handle.Free();
                 }
             }
-            finally
-            {
-                handle.Free();
-            }
+
+
         }
     }
 }

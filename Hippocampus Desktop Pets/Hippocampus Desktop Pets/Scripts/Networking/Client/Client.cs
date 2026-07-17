@@ -28,7 +28,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             CONNECTED = 2
         }
 
-        private ClientConnection user = null;
+        public ClientConnection connection = null;
 
         private bool attemptConnect = false;
         public ClientStatus status = ClientStatus.IDLE;
@@ -71,10 +71,10 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                 {
                     ip = "kabutor.zapto.org";
                 }
-                user = UdpUser.ConnectTo(ip, 27016);
+                connection = UdpUser.ConnectTo(ip, 27016);
                 Debug.WriteLine("Attemped connection");
 
-                ClientFunctions.user = user;
+                ClientFunctions.user = connection;
                 ClientFunctions.self = this.petClient;
 
                 _ = ListenForMessages();
@@ -87,12 +87,12 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
         {
             Debug.WriteLine("Attempting to connect client to server");
 
-            user = new TSteamUser(new SteamEndPoint(host));
+            connection = new TSteamUser(new SteamEndPoint(host));
             
-            PacketFunctions.udpBase = user;
+            PacketFunctions.udpBase = connection;
 
 
-            ClientFunctions.user = user;
+            ClientFunctions.user = connection;
             ClientFunctions.self = this.petClient;
 
             _ = ListenForMessages();
@@ -106,12 +106,12 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             {
                 try
                 { 
-                    Received? r = await user.Receive();
+                    Received? r = await connection.Receive();
                     if (r == null) return;
 
                     Received received = (Received)r;
                     
-                    user.messagesInQueue.Add(received);
+                    connection.messagesInQueue.Add(received);
 
                     if (received.Message.Contains("quit"))
                         break;
@@ -148,7 +148,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             if(packet.type == PacketType.ACKNOWLEDGEMENT)
             {
                 Narrator.Log("Client: received acknowledgement");
-                PacketFunctions.ProcessAcknowledgement(user, packet);       
+                PacketFunctions.ProcessAcknowledgement(connection, packet);       
             }
             switch (packet.category) //We check the packet category
             {
@@ -212,20 +212,20 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
 
         public void ReadMessageQueue()
         {
-            while (user.messagesInQueue.Count > 0)
+            while (connection.messagesInQueue.Count > 0)
             {
-                Received awaitingMessage = user.messagesInQueue.First();
+                Received awaitingMessage = connection.messagesInQueue.First();
 
                 ReadReceived(awaitingMessage.Message);
 
-                user.messagesInQueue.Remove(awaitingMessage);
+                connection.messagesInQueue.Remove(awaitingMessage);
             }
         }
 
         public void AttemptLogin()
         {
             string petname = petClient.getPet().GetName();
-            PacketData loginPacket = PacketFunctions.CreatePacket(PacketType.USER_LOGIN_REQUEST, ref user.tick, petname);
+            PacketData loginPacket = PacketFunctions.CreatePacket(PacketType.USER_LOGIN_REQUEST, ref connection.tick, petname);
             PacketFunctions.Send(loginPacket);
         }
 
@@ -310,7 +310,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                         if(packetPetController == petClient.id && !ClientFunctions.draggingLocally)
                         {
                             WorldCoord petPos = pet.WorldPosition;
-                            PacketData stopDragPacket = PacketFunctions.CreatePacket(PacketType.MOVEMENT_END_DRAG, ref user.tick, pet.GetOwnerId().ToString(), petPos.ToString());
+                            PacketData stopDragPacket = PacketFunctions.CreatePacket(PacketType.MOVEMENT_END_DRAG, ref connection.tick, pet.GetOwnerId().ToString(), petPos.ToString());
                             PacketFunctions.Send(stopDragPacket, false);
                         }
                     }
@@ -456,7 +456,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                 //Point objCenter = pettedPet.Center;
                 //InstantiateParticle("Particle_Heart", objCenter.X, objCenter.Y);
 
-                PacketData packet = PacketFunctions.CreatePacket(PacketType.PETTING, ref user.tick, pettedPet.GetOwnerId().ToString());
+                PacketData packet = PacketFunctions.CreatePacket(PacketType.PETTING, ref connection.tick, pettedPet.GetOwnerId().ToString());
                 PacketFunctions.Send(packet, false);
                 ResetPettingTimer();
             }
@@ -490,7 +490,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                 draggedPet.LocalPosition = LocalCoord.FromLocalPoint(dragPosition);
 
                 string stringedId = draggedPet.GetOwnerId().ToString();
-                PacketData packet = PacketFunctions.CreatePacket(PacketType.MOVEMENT_DRAG, ref user.tick,
+                PacketData packet = PacketFunctions.CreatePacket(PacketType.MOVEMENT_DRAG, ref connection.tick,
                 stringedId,
                 draggedPet.WorldPosition.ToString());
 
