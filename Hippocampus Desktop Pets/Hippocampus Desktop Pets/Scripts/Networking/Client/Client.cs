@@ -102,6 +102,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
 
         private async Task ListenForMessages()
         {
+            if (GameCore.IsCSteamIdSelf(GameCore.steamID)) return;
             while (true)
             {
                 try
@@ -165,8 +166,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             }
             catch(Exception e)
             {
-                Debug.WriteLine(Message);
-                throw new Exception(e.ToString());
+                throw new Exception(Message + " " + e.ToString());
             }
 
         }

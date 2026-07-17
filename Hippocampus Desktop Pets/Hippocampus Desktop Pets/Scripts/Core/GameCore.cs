@@ -43,7 +43,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             Normal,
         }
         private static NetworkMode networkMode = NetworkMode.Normal;
-        private static CSteamID steamID = CSteamID.Nil;
+        public static CSteamID steamID = CSteamID.Nil;
 
         //Primary screen:
         private static Size PrimaryScreenSize = Screen.PrimaryScreen.Bounds.Size;

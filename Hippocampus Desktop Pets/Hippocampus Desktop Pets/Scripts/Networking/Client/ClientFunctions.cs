@@ -4,6 +4,7 @@ using Hippocampus_Desktop_Pets.Scripts.Networking.Base;
 using Hippocampus_Desktop_Pets.Scripts.Objects;
 using Hippocampus_Desktop_Pets.Scripts.Objects.Pet;
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Diagnostics;

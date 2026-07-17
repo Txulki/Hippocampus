@@ -40,6 +40,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
 
                     string text = Encoding.UTF8.GetString(buffer);
 
+                    Debug.WriteLine($"RAW: '{text}'");
+                    SteamNetworkingMessage_t.Release(messagePtrs[0]);
                     return new Received
                     {
                         Message = text,

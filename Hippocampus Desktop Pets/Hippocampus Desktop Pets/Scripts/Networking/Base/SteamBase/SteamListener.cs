@@ -80,13 +80,15 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
 
                     string text = Encoding.UTF8.GetString(buffer);
 
+                    SteamNetworkingMessage_t.Release(messagePtrs[0]);
+
                     return new Received
                     {
                         Message = text,
                         Sender = new SteamEndPoint(msg.m_identityPeer.GetSteamID()),
                     };
 
-                    SteamNetworkingMessage_t.Release(messagePtrs[0]);
+
                 }
 
                 await Task.Delay(1);
