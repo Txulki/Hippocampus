@@ -268,6 +268,19 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
                     lobbyEntered =
                         Callback<LobbyEnter_t>.Create(OnLobbyEntered);
                 }
+                else
+                {
+                    var doRunClient = MessageBox.Show(
+                        "Would you like to run client?",
+                        "Spawn pet!",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question);
+
+                    if (doRunClient == DialogResult.Yes)
+                    {
+                        RunClientWithParams(NetworkMode.Normal, null);
+                    }
+                }
             }
         }
 

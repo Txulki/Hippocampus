@@ -126,6 +126,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
         private void ReadReceived(string Message)
         {
             if (String.IsNullOrEmpty(Message)) return;
+            Debug.WriteLine(Message);
             //We receive the packet with format:
             //  PackageType  ;   TimeTag   ;  SpecificParts
             //      (int)    ;    (int)     ;   (string[])
@@ -141,24 +142,33 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
              * 
              */
 
-            PacketFunctions.AcknowledgeIfNeeded(packet); //Send acknowledgement if server needs it.
-
-            if (!ClientFunctions.IsPacketTimeValid(packet)) return; //Check if the time ID is correct
-
-            if(packet.type == PacketType.ACKNOWLEDGEMENT)
+            try
             {
-                Narrator.Log("Client: received acknowledgement");
-                PacketFunctions.ProcessAcknowledgement(connection, packet);       
+                PacketFunctions.AcknowledgeIfNeeded(packet); //Send acknowledgement if server needs it.
+
+                if (!ClientFunctions.IsPacketTimeValid(packet)) return; //Check if the time ID is correct
+
+                if (packet.type == PacketType.ACKNOWLEDGEMENT)
+                {
+                    Narrator.Log("Client: received acknowledgement");
+                    PacketFunctions.ProcessAcknowledgement(connection, packet);
+                }
+                switch (packet.category) //We check the packet category
+                {
+                    case PacketCategory.MULTIPLE_USER_DEPENDENT: //For packets about other clients (Has a client ID in MessageParts[0])
+                        ReadMultipleUserDependentPacket(packet);
+                        break;
+                    case PacketCategory.SINGLE_USER_DEPENDENT: //Other types of packets that do not include other client IDs nor info.
+                        ReadSingleUserDependentPacket(packet);
+                        break;
+                }
             }
-            switch (packet.category) //We check the packet category
+            catch(Exception e)
             {
-                case PacketCategory.MULTIPLE_USER_DEPENDENT: //For packets about other clients (Has a client ID in MessageParts[0])
-                    ReadMultipleUserDependentPacket(packet);
-                    break;
-                case PacketCategory.SINGLE_USER_DEPENDENT: //Other types of packets that do not include other client IDs nor info.
-                    ReadSingleUserDependentPacket(packet);
-                    break;
+                Debug.WriteLine(Message);
+                throw new Exception(e.ToString());
             }
+
         }
         
         private void ReadSingleUserDependentPacket(PacketData packet)

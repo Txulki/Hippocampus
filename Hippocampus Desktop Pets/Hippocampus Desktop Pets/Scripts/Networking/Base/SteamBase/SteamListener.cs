@@ -85,6 +85,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
                         Message = text,
                         Sender = new SteamEndPoint(msg.m_identityPeer.GetSteamID()),
                     };
+
+                    SteamNetworkingMessage_t.Release(messagePtrs[0]);
                 }
 
                 await Task.Delay(1);
@@ -93,8 +95,12 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
 
         public override void Send(string message, TEndPoint? endpoint = null)
         {
-            SteamEndPoint steamEndPoint = (SteamEndPoint)endpoint;
+            if (endpoint is not SteamEndPoint) {
+                Debug.WriteLine("Not steam end point");
+                return;
+            }
 
+            SteamEndPoint steamEndPoint = (SteamEndPoint)endpoint;
 
             if (GameCore.IsCSteamIdSelf(steamEndPoint.steamID))
             {
