@@ -217,7 +217,7 @@ public static class ClientFunctions
 
     public static void PettingParticle(int x, int y)
     {
-        InstantiateParticle("Particle_Heart", x, y);
+        InstantiateParticle("particle_heart", x, y);
     }
 
     public static void StartDrag(PetObject pet)

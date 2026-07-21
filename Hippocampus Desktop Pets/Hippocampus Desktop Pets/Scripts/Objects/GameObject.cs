@@ -30,9 +30,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         public Dictionary<string, List<Image>> animationsFlipped;
         public Dictionary<string, int> animationSpeeds;
 
-        private static readonly Dictionary<string, GameObjectData> objectDataCache = new();
-        private static readonly Dictionary<string, Image> imageCache = new();
-        private static readonly Dictionary<string, Image> flippedImageCache = new();
+
 
         //Position:
         private int _x;
@@ -95,94 +93,39 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         public void SetGameObjectType(GameObjectType type) { this.type = type; }
         public GameObjectType GetGameObjectType() { return type; }
 
-
-        public GameObject(string objectJson, int x, int y, GameObjectType type) :  this(objectJson, x, y)
+        public GameObject(string objName, int x, int y, GameObjectType type) : this(FileHelper.GetObjectData(objName), x, y, type)
         {
-            this.type = type;
+            
         }
 
-        public GameObject(string objectJson, int x, int y)
+        public GameObject(GameObjectData objData, int x, int y, GameObjectType type)
         {
-            Debug.WriteLine("GameObject creation started");
-            try
+            if (objData == null) throw new Exception("Obj data is null");
+            this.type = type;
+            height = objData.Height;
+            animated = objData.Animated;
+
+            rect = new Rectangle()
             {
-                if (!objectDataCache.TryGetValue(objectJson, out GameObjectData gameObjectData))
-                {
-                    string fileContent = File.ReadAllText($"Objects/{objectJson}.json");
-                    gameObjectData = JsonConvert.DeserializeObject<GameObjectData>(fileContent);
+                X = 0,
+                Y = 50,
+                Width = (int)(objData.Width * PetSizeModifier), //Screen ratio to be used?
+                Height = (int)(objData.Height * PetSizeModifier) //Screen ratio to be used?
+            };
+            LocalPosition = new LocalCoord(x, y);
 
-                    objectDataCache[objectJson] = gameObjectData;
-                }
+            if (type == GameObjectType.Pet) animations = FileHelper.LoadPetAnimations(objData, PetSizeModifier);
+            else animations = FileHelper.LoadGameObjectAnimations(objData, PetSizeModifier);
+            animationsFlipped = FileHelper.GetFlippedAnimations(animations);
+            animationSpeeds = FileHelper.LoadGameObjectAnimSpeeds(objData);
+          
+            currentAnimation = animations.Keys.First();  // Default to the first animation
+            currentFrame = 0;
 
-                height = gameObjectData.Height;
-
-                animated = gameObjectData.Animated;
-
-                rect = new Rectangle()
-                {
-                    X = 0,
-                    Y = 50,
-                    Width = (int)(gameObjectData.Width * PetSizeModifier), //Screen ratio to be used?
-                    Height = (int)(gameObjectData.Height * PetSizeModifier) //Screen ratio to be used?
-                };
-                LocalPosition = new LocalCoord(x, y);
-
-                animations = new Dictionary<string, List<Image>>();
-                animationsFlipped = new Dictionary<string, List<Image>>();
-
-                foreach (var animation in gameObjectData.Animations)
-                {
-                    List<Image> animationFrames = new List<Image>();
-                    List<Image> flippedFrames = new List<Image>();
-
-                    foreach (var framePath in animation.Value)
-                    {
-                        if (!imageCache.TryGetValue(framePath, out Image scaled))
-                        {
-                            using Image original = Image.FromFile($"Assets/{framePath}.png");
-
-                            scaled = ResizeImage(
-                                original,
-                                (int)(original.Width * PetSizeModifier),
-                                (int)(original.Height * PetSizeModifier));
-
-                            imageCache[framePath] = scaled;
-
-                            Bitmap flipped = new Bitmap(scaled);
-                            flipped.RotateFlip(RotateFlipType.RotateNoneFlipX);
-                            flippedImageCache[framePath] = flipped;
-                        }
-
-                        animationFrames.Add(imageCache[framePath]);
-                        flippedFrames.Add(flippedImageCache[framePath]);
-                    }
-
-                    animations.Add(animation.Key, animationFrames);
-                    animationsFlipped.Add(animation.Key, flippedFrames);
-                }
-
-                animationSpeeds = new Dictionary<string, int>();
-                foreach (string anim in gameObjectData.Animations.Keys)
-                {
-                    int speed = 0;
-                    gameObjectData.AnimationSpeeds.TryGetValue(anim, out speed);
-                    animationSpeeds.Add(anim, speed);
-                }
-
-                currentAnimation = animations.Keys.First();  // Default to the first animation
-                currentFrame = 0;
-
-                List<Image> currentAnim;
-                animations.TryGetValue(currentAnimation, out currentAnim);
-                sprite = currentAnim[0];
-                Debug.WriteLine("GameObject creation finished");
-            }
-            catch (Exception e)
-            {
-                Debug.WriteLine(e.ToString());
-                Debug.WriteLine(height);
-                Debug.WriteLine(rect);
-            }
+            List<Image> currentAnim;
+            animations.TryGetValue(currentAnimation, out currentAnim);
+            sprite = currentAnim[0];
+            Debug.WriteLine("GameObject creation finished");
         }
 
         public virtual void SpecialRender()
@@ -262,19 +205,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
         {
             Rectangle validInvalidate = new Rectangle(this.rect.X, this.rect.Y + 10, this.rect.Width, this.rect.Height + 30);
             return validInvalidate;
-        }
-
-
-        private Image ResizeImage(Image img, int width, int height)
-        {
-            //Debug.WriteLine(width + " " + height);
-            Bitmap bmp = new Bitmap(width, height);
-            using (Graphics g = Graphics.FromImage(bmp))
-            {
-                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
-                g.DrawImage(img, 0, 0, width, height);
-            }
-            return bmp;
         }
     }
 

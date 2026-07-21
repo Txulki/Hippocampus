@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Diagnostics;
 using System.Diagnostics.Contracts;
+using System.Drawing.Text;
 using System.Linq;
 using System.Numerics;
 using System.Text;
@@ -42,7 +43,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects.Pet
         }
 
 
-        public PetObject(string objectJson, string name, int x, int y) : base(objectJson, x, y, GameObjectType.Pet)
+        public PetObject(string petType, string name, int x, int y) : base(FileHelper.GetPetObjectData(petType), x, y, GameObjectType.Pet)
         {
             this.name = name;
         }

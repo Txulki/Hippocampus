@@ -51,41 +51,6 @@ C:\Users\Shulky\Documents\Hippocampus\Hippocampus Desktop Pets\Hippocampus Deskt
 C:\Users\Shulky\Documents\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep8.png
 C:\Users\Shulky\Documents\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep9.png
 C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Hippocampus Desktop Pets.exe
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\idle\cat0.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\idle\cat1.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\idle\cat2.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\idle\cat3.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\idle\cat4.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\idle\cat5.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\idle\cat6.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\idle\cat7.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep0.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep1.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep10.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep11.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep12.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep13.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep14.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep15.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep2.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep3.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep4.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep5.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep6.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep7.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep8.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\sleep\sleep9.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\walk\walk0.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\walk\walk1.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\walk\walk2.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\walk\walk3.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\walk\walk4.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\walk\walk5.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\walk\walk6.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\cat\walk\walk7.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Assets\particle\heart\heart0.png
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Objects\Cat.json
-C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Objects\Particle_Heart.json
 C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Hippocampus Desktop Pets.deps.json
 C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Hippocampus Desktop Pets.runtimeconfig.json
 C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Hippocampus Desktop Pets.dll
@@ -138,3 +103,12 @@ C:\Users\Shulky\Documents\Hippocampus\Hippocampus Desktop Pets\Hippocampus Deskt
 C:\Users\Shulky\Documents\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\win-x64\lib\netstandard2.1\Steamworks.NET.dll
 C:\Users\Shulky\Documents\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\runtimes\win-x86\lib\netstandard2.1\Steamworks.NET.dll
 C:\Users\Shulky\Documents\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\obj\Debug\net9.0-windows\Hippocampus Desktop Pets.sourcelink.json
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Objects\objects.json
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Objects\particle_heart\obj.json
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Pets\brazil_capybara\drag.png
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Pets\brazil_capybara\idle.png
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Pets\brazil_capybara\pet.json
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Pets\brazil_capybara\sleep.png
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Pets\brazil_capybara\walk.png
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Pets\pets.json
+C:\Users\shulky\Documents\Attempt\Hippocampus\Hippocampus Desktop Pets\Hippocampus Desktop Pets\bin\Debug\net9.0-windows\Objects\particle_heart\heart01.png

@@ -1,0 +1,1 @@
+﻿{  "Name": "brazil_capybara",  "Width": 32,  "Height": 32,  "Animated": true,  "Animations": {    "Idle": [		"idle"    ],    "Walk": [		"walk"    ],    "Sleep": [		"sleep"    ],	"Drag": [		"drag"	  ]  },  "AnimationSpeeds": {    "Idle": 10,    "Walk": 5,    "Sleep": 15,	"Drag": 5  }}

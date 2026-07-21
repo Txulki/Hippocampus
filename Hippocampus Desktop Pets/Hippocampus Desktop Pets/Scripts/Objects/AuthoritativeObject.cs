@@ -58,13 +58,9 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects
 
         private double currentInterpolateTime;
 
-        public AuthoritativeObject(string objectJson, int x, int y, GameObjectType type) : this(objectJson, x, y)
+        public AuthoritativeObject(GameObjectData objData, int x, int y, GameObjectType type) : base(objData, x, y, type)
         {
             this.type = type;
-        }
-
-        public AuthoritativeObject(string objectJson, int x, int y) : base(objectJson, x, y)
-        {
             current.Position = new WorldCoord(x, y);
             previous.Position = new WorldCoord(x, y);
         }

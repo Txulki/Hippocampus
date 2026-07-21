@@ -127,7 +127,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
         private void ReadReceived(string Message)
         {
             if (String.IsNullOrEmpty(Message)) return;
-            Debug.WriteLine(Message);
             //We receive the packet with format:
             //  PackageType  ;   TimeTag   ;  SpecificParts
             //      (int)    ;    (int)     ;   (string[])
@@ -483,6 +482,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                 PetObject clickedPet = null;
                 if (ClientFunctions.IsPetInPoint(p, out clickedPet))
                 {
+                    Debug.WriteLine(clickedPet.Dragger);
                     petting = true;
                     PettingPet(clickedPet);
                 }

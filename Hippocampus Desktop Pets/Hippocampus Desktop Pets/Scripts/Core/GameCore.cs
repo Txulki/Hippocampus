@@ -84,6 +84,10 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
 
         public static float ScreenRatio = 1;
 
+        //Pet storage paths:
+        public const string PET_LISTING_PATH = "Pets/pets.json";
+        public const string OBJECT_LISTING_PATH = "Objects/objects.json";
+
         public static async Task MainLoop()
         {
             //Object scale modifier
@@ -110,6 +114,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
                 ScreenRatio = (float)PrimaryScreenSize.Height / (float)GAME_WORLD_HEIGHT;
             }
 
+            FileHelper.LoadPetListing();
+            FileHelper.LoadGameObjectListing();
                 // GameWorldWidthOffset = (GAME_WORLD_WIDTH - (int)Math.Round(PrimaryScreenSize.Width * ScreenRatio)) / 2;
                 StartGame();
            
@@ -319,11 +325,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
 
             if (!string.IsNullOrWhiteSpace(petnameInput))
             {
-                string chosenPet = "cat";
+                string chosenPet = "brazil_capybara";
                 Narrator.Log("Instantiating pet of type: " + chosenPet);
-                PetObject cat = new PetObject(chosenPet, petnameInput, 500, 0);
-                PetClient petClient = new PetClient(cat);
-                gameObjects.Add(cat);
+                PetObject pet = new PetObject(chosenPet, petnameInput, 500, 0);
+                PetClient petClient = new PetClient(pet);
+                gameObjects.Add(pet);
 
                 Narrator.Log("Starting client");
                 self = new Client();
@@ -400,21 +406,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
         public static bool IsClientUp()
         {
             return (self != null);
-        }
-
-        //GameObject creating helper method
-        public static GameObject CreateGameObject(string name, int x, int y)
-        {
-            try
-            {
-                GameObject createdObj = new GameObject(name, x, y);
-                return createdObj;
-            }
-            catch(Exception e)
-            {
-                Debug.WriteLine("Failed at creating object with name: " + name);
-                return null;
-            }
         }
 
         public static void DeleteGameObject(GameObject obj)

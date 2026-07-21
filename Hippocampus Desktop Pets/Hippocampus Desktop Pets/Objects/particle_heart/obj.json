@@ -1,0 +1,1 @@
+﻿{  "Name": "particle_heart",  "Width": 5,  "Height": 5,  "Animated": false,  "Animations": {    "Float": [      "heart01"    ]  },  "AnimationSpeeds": {    "Float": 10  }}
