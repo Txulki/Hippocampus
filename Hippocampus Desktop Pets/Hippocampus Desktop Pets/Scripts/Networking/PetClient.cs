@@ -44,9 +44,9 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking
             typesTimesLog = GeneralFunctions.InitializePacketArrayPerType();
         }
 
-        public void CreatePet(string name)
+        public void CreatePet(string name, string petType)
         {
-            this.pet = new PetObject("cat", name, 500, 0);
+            this.pet = new PetObject(petType, name, 500, 0);
             pet.SetOwner(this);
             GameCore.toAddObjects.Add(pet);
         }

@@ -3,8 +3,76 @@
   "WorkspaceRootPath": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\server\\serverfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\server\\serverfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\server\\netobject\\petnetobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\server\\netobject\\petnetobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\server\\serverclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\server\\serverclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\server\\server.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\server\\server.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\client\\client.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\client\\client.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\client\\clientfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\client\\clientfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\ipbase\\udplistener.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\ipbase\\udplistener.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\core\\gamecore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\core\\gamecore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\connection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\connection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\steambase\\steamlistener.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\steambase\\steamlistener.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\objects\\clientsideobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\objects\\clientsideobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\steambase\\steamworkshelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\steambase\\steamworkshelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\core\\narrator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\core\\narrator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\packetfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\packetfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\ipbase\\udpuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\ipbase\\udpuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\objects\\pet\\petobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\objects\\pet\\petobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\petclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\petclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\core\\filehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -15,16 +83,8 @@
       "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\objects\\gameobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\objects\\clientsideobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\objects\\clientsideobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\objects\\particle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\objects\\particle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\client\\clientfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\client\\clientfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\objects\\particle_heart\\obj.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
@@ -35,24 +95,8 @@
       "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\objects\\objects.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\core\\gamecore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\core\\gamecore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\server\\netobject\\petnetobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\server\\netobject\\petnetobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\server\\serverobjectbehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\server\\serverobjectbehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\server\\server.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\server\\server.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\objects\\pet\\petobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\objects\\pet\\petobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\pets\\pets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
@@ -67,18 +111,6 @@
       "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\scripts\\objects\\authoritativeobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\petclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\petclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\server\\serverclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\server\\serverclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\core\\narrator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\core\\narrator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\tendpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\tendpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -87,40 +119,12 @@
       "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\core\\dirtyregionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\server\\serverfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\server\\serverfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\packetfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\packetfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\steambase\\tsteamuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\steambase\\tsteamuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\steambase\\steamworkshelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\steambase\\steamworkshelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\steambase\\steamlistener.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\steambase\\steamlistener.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\ipbase\\udplistener.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\ipbase\\udplistener.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\connection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\connection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\ipbase\\udpuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|solutionrelative:hippocampus desktop pets\\scripts\\networking\\base\\ipbase\\udpuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{45781F3F-B1AE-BF51-E6F3-8E218107BE8E}|Hippocampus Desktop Pets\\SecondClient.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\scripts\\networking\\base\\coord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -137,10 +141,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\hippocampus desktop pets.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\hippocampus desktop pets.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|solutionrelative:hippocampus desktop pets\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BA3ACE3C-508E-436F-9E5C-07A3865C1D67}|Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj|c:\\users\\shulky\\documents\\attempt\\hippocampus\\hippocampus desktop pets\\hippocampus desktop pets\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -180,7 +180,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Document",
@@ -198,13 +198,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "Client.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Client\\Client.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Client\\Client.cs",
               "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Client\\Client.cs",
               "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Client\\Client.cs",
-              "ViewState": "AgIAAIsAAAAAAAAAAAD4v3sAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAPcAAAAAAAAAAAAlwAQBAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-16T07:05:10.884Z",
               "IsPinned": true,
@@ -212,95 +212,208 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "AuthoritativeObject.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\AuthoritativeObject.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\AuthoritativeObject.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\AuthoritativeObject.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Objects\\AuthoritativeObject.cs",
-              "ViewState": "AgIAADQAAAAAAAAAAAAAwEAAAAA1AAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "Server.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\Server.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\Server.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\Server.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\Server.cs",
+              "ViewState": "AgIAAKUAAAAAAAAAAAAmwMAAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T16:36:08.415Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "ServerClient.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerClient.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerClient.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerClient.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerClient.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-16T07:04:51.038Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "FileHelper.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\FileHelper.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Core\\FileHelper.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\FileHelper.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Core\\FileHelper.cs",
-              "ViewState": "AgIAANEAAAAAAAAAAAAEwHoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-20T12:15:07.992Z",
+              "WhenOpened": "2026-01-29T18:43:37.071Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "ServerObjectBehaviour.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerObjectBehaviour.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerObjectBehaviour.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerObjectBehaviour.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerObjectBehaviour.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAACIAAAAXAAAAAAAAAA==",
+              "DocumentIndex": 11,
+              "Title": "MainForm.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\MainForm.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\MainForm.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\MainForm.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\MainForm.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAtwEEAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-21T23:10:02.934Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "PetNetObject.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\PetNetObject.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\PetNetObject.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\PetNetObject.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\PetNetObject.cs",
-              "ViewState": "AgIAAHkAAAAAAAAAAAAtwIsAAABFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-16T07:04:33.378Z",
+              "WhenOpened": "2026-07-13T12:56:44.487Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
+              "Title": "Connection.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Connection.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Connection.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Connection.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Connection.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAEwDUAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T14:50:11.893Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "SteamListener.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamListener.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamListener.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamListener.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamListener.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAwwFEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T15:00:25.629Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UdpListener.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpListener.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpListener.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpListener.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpListener.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAACIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-26T11:14:44.378Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "GameCore.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\GameCore.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Core\\GameCore.cs",
               "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\GameCore.cs",
               "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Core\\GameCore.cs",
-              "ViewState": "AgIAAB0AAAAAAAAAAAAtwFUAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACAAAAAAAAAAAAAQwC8AAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-12T16:35:30.837Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Particle.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\Particle.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\Particle.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\Particle.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Objects\\Particle.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAAQwBwAAABZAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "ServerFunctions.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerFunctions.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerFunctions.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerFunctions.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerFunctions.cs",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAgwI8AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T17:10:14.118Z",
+              "WhenOpened": "2026-01-29T18:44:46.178Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
+              "Title": "ServerClient.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerClient.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerClient.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerClient.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerClient.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAlwBgAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T07:04:51.038Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PetNetObject.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\PetNetObject.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\PetNetObject.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\PetNetObject.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\NetObject\\PetNetObject.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABUAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T07:04:33.378Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "SteamworksHelper.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamworksHelper.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamworksHelper.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamworksHelper.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamworksHelper.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAAABkAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T14:51:04.634Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Narrator.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\Narrator.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Core\\Narrator.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\Narrator.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Core\\Narrator.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAawBcAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-12T17:14:44.574Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "PetObject.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\Pet\\PetObject.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\Pet\\PetObject.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\Pet\\PetObject.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Objects\\Pet\\PetObject.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAA1wB8AAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T07:39:32.415Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "UdpUser.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpUser.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpUser.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpUser.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpUser.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAD4vycAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-14T12:18:46.041Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "PetClient.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\PetClient.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\PetClient.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\PetClient.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\PetClient.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAtwCsAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T07:06:01.555Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "PacketFunctions.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\PacketFunctions.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\PacketFunctions.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\PacketFunctions.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\PacketFunctions.cs",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAlwLsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-26T11:27:29.352Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "GameObject.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\GameObject.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\GameObject.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\GameObject.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Objects\\GameObject.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAewF8AAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-26T10:35:42.587Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "ClientSideObject.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\ClientSideObject.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\ClientSideObject.cs",
@@ -313,32 +426,55 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "GameObject.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\GameObject.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\GameObject.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\GameObject.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Objects\\GameObject.cs",
-              "ViewState": "AgIAAFIAAAAAAAAAAAAewF8AAABiAAAAAAAAAA==",
+              "DocumentIndex": 20,
+              "Title": "Particle.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\Particle.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\Particle.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\Particle.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Objects\\Particle.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwBwAAABZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-26T10:35:42.587Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-12T17:10:14.118Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Server.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\Server.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\Server.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\Server.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\Server.cs",
-              "ViewState": "AgIAAOoAAAAAAAAAAAArwLEAAAAYAAAAAAAAAA==",
+              "DocumentIndex": 23,
+              "Title": "ServerObjectBehaviour.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerObjectBehaviour.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerObjectBehaviour.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerObjectBehaviour.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerObjectBehaviour.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACIAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-29T18:43:37.071Z"
+              "WhenOpened": "2026-02-21T23:10:02.934Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 18,
+              "Title": "FileHelper.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\FileHelper.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Core\\FileHelper.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\FileHelper.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Core\\FileHelper.cs",
+              "ViewState": "AgIAANEAAAAAAAAAAAAEwHoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-20T12:15:07.992Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "AuthoritativeObject.cs",
+              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\AuthoritativeObject.cs",
+              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\AuthoritativeObject.cs",
+              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\AuthoritativeObject.cs",
+              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Objects\\AuthoritativeObject.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAAwEAAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-12T16:36:08.415Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
               "Title": "objects.json",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Objects\\objects.json",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Objects\\objects.json",
@@ -346,12 +482,11 @@
               "RelativeToolTip": "Hippocampus Desktop Pets\\Objects\\objects.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-07-21T14:54:30.33Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-21T14:54:30.33Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 21,
               "Title": "obj.json",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Objects\\particle_heart\\obj.json",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Objects\\particle_heart\\obj.json",
@@ -359,24 +494,11 @@
               "RelativeToolTip": "Hippocampus Desktop Pets\\Objects\\particle_heart\\obj.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-07-21T14:54:33.134Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-21T14:54:33.134Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "PacketFunctions.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\PacketFunctions.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\PacketFunctions.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\PacketFunctions.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\PacketFunctions.cs",
-              "ViewState": "AgIAAJsAAAAAAAAAAAAvwKsAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-26T11:27:29.352Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 27,
               "Title": "TEndPoint.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\TEndPoint.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\TEndPoint.cs",
@@ -388,19 +510,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "Narrator.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\Narrator.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Core\\Narrator.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\Narrator.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Core\\Narrator.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T17:14:44.574Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 25,
               "Title": "pet.json",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Pets\\brazil_capybara\\pet.json",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Pets\\brazil_capybara\\pet.json",
@@ -412,19 +522,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "PetObject.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\Pet\\PetObject.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Objects\\Pet\\PetObject.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Objects\\Pet\\PetObject.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Objects\\Pet\\PetObject.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAowC8AAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-16T07:39:32.415Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 24,
               "Title": "pets.json",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Pets\\pets.json",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Pets\\pets.json",
@@ -436,19 +534,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "PetClient.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\PetClient.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\PetClient.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\PetClient.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\PetClient.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAxwCwAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-16T07:06:01.555Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 28,
               "Title": "DirtyRegionHandler.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Core\\DirtyRegionHandler.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Core\\DirtyRegionHandler.cs",
@@ -460,19 +546,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "SteamworksHelper.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamworksHelper.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamworksHelper.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamworksHelper.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamworksHelper.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB0AAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-16T14:51:04.634Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 29,
               "Title": "TSteamUser.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\TSteamUser.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\TSteamUser.cs",
@@ -484,19 +558,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "ServerFunctions.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerFunctions.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerFunctions.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerFunctions.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Server\\ServerFunctions.cs",
-              "ViewState": "AgIAAEkAAAAAAAAAAAAcwGAAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-29T18:44:46.178Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 30,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Program.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Program.cs",
@@ -508,55 +570,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "SteamListener.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamListener.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamListener.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamListener.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\SteamBase\\SteamListener.cs",
-              "ViewState": "AgIAAEUAAAAAAAAAAAAIwFIAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-16T15:00:25.629Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "UdpListener.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpListener.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpListener.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpListener.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpListener.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-26T11:14:44.378Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "Connection.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Connection.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Connection.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Connection.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Connection.cs",
-              "ViewState": "AgIAACAAAAAAAAAAAAAvwCMAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-16T14:50:11.893Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "UdpUser.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpUser.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpUser.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpUser.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\IpBase\\UdpUser.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAqwAoAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-14T12:18:46.041Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 31,
               "Title": "Coord.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Coord.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\Coord.cs",
@@ -568,7 +582,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 32,
               "Title": "GeneralFunctions.cs",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\GeneralFunctions.cs",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Scripts\\Networking\\Base\\GeneralFunctions.cs",
@@ -580,7 +594,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 33,
               "Title": "steam_appid.txt",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\steam_appid.txt",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\steam_appid.txt",
@@ -592,7 +606,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 34,
               "Title": "Hippocampus Desktop Pets.csproj",
               "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj",
               "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\Hippocampus Desktop Pets.csproj",
@@ -601,19 +615,6 @@
               "ViewState": "AgIAACsAAAAAAAAAAAAtwD0AAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2026-07-16T12:53:12.023Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "MainForm.cs",
-              "DocumentMoniker": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\MainForm.cs",
-              "RelativeDocumentMoniker": "Hippocampus Desktop Pets\\MainForm.cs",
-              "ToolTip": "C:\\Users\\shulky\\Documents\\Attempt\\Hippocampus\\Hippocampus Desktop Pets\\Hippocampus Desktop Pets\\MainForm.cs",
-              "RelativeToolTip": "Hippocampus Desktop Pets\\MainForm.cs",
-              "ViewState": "AgIAACkAAAAAAAAAAAAiwEMAAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-13T12:56:44.487Z",
-              "EditorCaption": ""
             },
             {
               "$type": "Document",

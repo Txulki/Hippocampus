@@ -102,7 +102,10 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
 
         private async Task ListenForMessages()
         {
-            if (GameCore.IsCSteamIdSelf(GameCore.steamID)) return;
+            if(GameCore.networkMode == NetworkMode.Steam)
+            {
+                if (GameCore.IsCSteamIdSelf(GameCore.steamID)) return;
+            }
             while (true)
             {
                 try
@@ -142,8 +145,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
              * 
              */
 
-            try
-            {
+           /* try
+            {*/
                 PacketFunctions.AcknowledgeIfNeeded(packet); //Send acknowledgement if server needs it.
 
                 if (!ClientFunctions.IsPacketTimeValid(packet)) return; //Check if the time ID is correct
@@ -162,11 +165,11 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                         ReadSingleUserDependentPacket(packet);
                         break;
                 }
-            }
+            /*}
             catch(Exception e)
             {
                 throw new Exception(Message + " " + e.ToString());
-            }
+            }*/
 
         }
         
@@ -179,6 +182,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
                     VerifiedClientStart();
 
                     int.TryParse(packet.messageParts[0], out int awardedId);
+                    
                     this.SetId(awardedId);
                     
                     bool loggedIn = true;
@@ -233,8 +237,10 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
 
         public void AttemptLogin()
         {
-            string petname = petClient.getPet().GetName();
-            PacketData loginPacket = PacketFunctions.CreatePacket(PacketType.USER_LOGIN_REQUEST, ref connection.tick, petname);
+            PetObject pet = petClient.getPet();
+            string petname = pet.GetName();
+            string petType = pet.PetType;
+            PacketData loginPacket = PacketFunctions.CreatePacket(PacketType.USER_LOGIN_REQUEST, ref connection.tick, petname, petType);
             PacketFunctions.Send(loginPacket);
         }
 
@@ -261,7 +267,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Client
             Console.WriteLine("Other player verified");
 
             string petName = packet.messageParts[1];
-            petClient.CreatePet(petName);
+            string petType = packet.messageParts[2];
+            petClient.CreatePet(petName, petType);
             if(petClient.HasPet())
             {
                 ClientFunctions.LogNewNetPlayer(petClient);

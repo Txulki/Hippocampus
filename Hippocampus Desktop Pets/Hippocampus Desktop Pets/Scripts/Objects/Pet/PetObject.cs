@@ -18,6 +18,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects.Pet
     {
         private PetClient? owner;
         protected string name;
+        public string PetType;
 
         private int speed = 30;
 
@@ -46,6 +47,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Objects.Pet
         public PetObject(string petType, string name, int x, int y) : base(FileHelper.GetPetObjectData(petType), x, y, GameObjectType.Pet)
         {
             this.name = name;
+            this.PetType = petType;
         }
 
         //MovementUpdate specific to PetObject that also runs AuthoritativeObject MovementUpdates

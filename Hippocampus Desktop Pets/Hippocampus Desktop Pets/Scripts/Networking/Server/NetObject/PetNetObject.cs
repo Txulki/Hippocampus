@@ -14,6 +14,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server.NetObject
         private string name = "cat";
         private string anim = "Idle";
 
+        public string PetType = string.Empty;
+
         private int width = 32;
 
         private bool flipped = false;
@@ -62,10 +64,10 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server.NetObject
             }
         }
 
-        public PetNetObject(string name) : base()
+        public PetNetObject(string name, string petType) : base()
         {
             this.name = name;
-
+            this.PetType = petType;
         }
 
         public void SitIdle()

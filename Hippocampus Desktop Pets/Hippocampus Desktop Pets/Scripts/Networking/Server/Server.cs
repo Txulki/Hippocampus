@@ -171,26 +171,29 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             switch (packet.type)
             {
                 case PacketType.USER_LOGIN_REQUEST:
-                    if (!loggedIn)
-                    {
-                        Narrator.Log("Server: confirming user's login request");
+                    if (loggedIn) break; 
+                    if (packet.messageParts == null || packet.messageParts.Length < 2) break;
 
-                        string petName = packet.messageParts[0];
-                        Narrator.Log("server received pet with name: " + petName);
+                    string petName = packet.messageParts[0];
+                    string petType = packet.messageParts[1];
+                    if (string.IsNullOrWhiteSpace(petName) || string.IsNullOrWhiteSpace(petType)) break;
+                    if (petType.Length > 20 || petName.Length > 20) break;
 
-                        PetNetObject petNetObj = new PetNetObject(petName);
+                    Debug.WriteLine($"Server received new pet named {petName} of type {petType}");
 
-                        ServerFunctions.LoginClient(ref client, petNetObj);
-                        PacketData toSend = PacketFunctions.CreatePacket(PacketType.USER_LOGIN_SERVER_RESPONSE, ref tick, client.id.ToString(), petName);
-                        ServerFunctions.Send(toSend, client);
+                    PetNetObject petNetObj = new PetNetObject(petName, petType);
 
-                        PacketData toSendToOtherUsers = PacketFunctions.CreatePacket(PacketType.USER_SERVER_SENT_DATA, ref tick, client.id.ToString(), petName);
-                        ServerFunctions.SendToAllBut(toSendToOtherUsers, client);
+                    ServerFunctions.LoginClient(ref client, petNetObj);
+                    PacketData toSend = PacketFunctions.CreatePacket(PacketType.USER_LOGIN_SERVER_RESPONSE, ref tick, client.id.ToString(), petName, petType);
+                    ServerFunctions.Send(toSend, client);
 
-                        ServerFunctions.SendAllPlayerDataTo(client, tick);
+                    PacketData toSendToOtherUsers = PacketFunctions.CreatePacket(PacketType.USER_SERVER_SENT_DATA, ref tick, client.id.ToString(), petName, petType);
+                    ServerFunctions.SendToAllBut(toSendToOtherUsers, client);
 
-                        Debug.WriteLine("Server: Confirmed login");
-                    }
+                    ServerFunctions.SendAllPlayerDataTo(client, tick);
+
+                    Debug.WriteLine("Server: Confirmed login");
+
                     break;
                 case PacketType.MOVEMENT_START_DRAG:
                     if (loggedIn)

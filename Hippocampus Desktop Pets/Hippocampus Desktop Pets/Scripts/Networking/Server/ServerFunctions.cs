@@ -146,7 +146,8 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Server
             {
                 if (otherClient.endPoint != clData.endPoint)
                 {
-                    PacketData packet = PacketFunctions.CreatePacket(PacketType.USER_SERVER_SENT_DATA, ref ticks, otherClient.id.ToString(), otherClient.pet.GetName());
+                    PacketData packet = PacketFunctions.CreatePacket(PacketType.USER_SERVER_SENT_DATA, ref ticks, 
+                        otherClient.id.ToString(), otherClient.pet.GetName(), otherClient.pet.PetType);
                     Send(packet, clData);
                 }
             }

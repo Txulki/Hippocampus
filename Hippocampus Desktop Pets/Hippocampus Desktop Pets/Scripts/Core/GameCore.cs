@@ -29,7 +29,6 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
         public static List<GameObject> toRemoveObjects = new List<GameObject>();
         public static List<GameObject> toAddObjects = new List<GameObject>();
 
-
         public static Server sv = null;
         public static Client self = null;
 
@@ -42,7 +41,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Core
             Steam,
             Normal,
         }
-        private static NetworkMode networkMode = NetworkMode.Normal;
+        public static NetworkMode networkMode = NetworkMode.Normal;
         public static CSteamID steamID = CSteamID.Nil;
 
         //Primary screen:

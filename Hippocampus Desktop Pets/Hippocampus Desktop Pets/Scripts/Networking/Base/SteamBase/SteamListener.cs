@@ -87,10 +87,7 @@ namespace Hippocampus_Desktop_Pets.Scripts.Networking.Base
                         Message = text,
                         Sender = new SteamEndPoint(msg.m_identityPeer.GetSteamID()),
                     };
-
-
                 }
-
                 await Task.Delay(1);
             }
         }
